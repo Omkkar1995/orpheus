@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORPHEUS — 全十二章</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=M+PLUS+1+Code:wght@400;500;700&family=Shippori+Mincho:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#06080f; --void2:#0a0e1a; --panel:#0d1322; --line:#1c2436;
+    --gold:#e3bd6b; --gold-dim:#9a814a; --signal:#74d4e6; --signal-dim:#3f7e8c;
+    --alert:#e8695f; --bone:#eceadf; --bone-dim:#bdbab0; --dim:#7884a0;
+    --mono:'M PLUS 1 Code',ui-monospace,monospace;
+    --serif:'Shippori Mincho',serif;
+    --display:'Fraunces',Georgia,serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--void);color:var(--bone);font-family:var(--serif);
+    line-height:2.1;font-size:19px;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+    radial-gradient(900px 600px at 82% -8%, rgba(227,189,107,.07), transparent 60%),
+    radial-gradient(900px 700px at 8% 108%, rgba(116,212,230,.06), transparent 60%),
+    radial-gradient(1200px 1000px at 50% 30%, var(--void2), var(--void) 75%);}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+    background-image:
+      radial-gradient(1.4px 1.4px at 12% 18%, #fff, transparent),
+      radial-gradient(1px 1px at 27% 64%, #cfe0ff, transparent),
+      radial-gradient(1.6px 1.6px at 44% 11%, #fff, transparent),
+      radial-gradient(1px 1px at 61% 47%, #e8d9b0, transparent),
+      radial-gradient(1.3px 1.3px at 73% 82%, #fff, transparent),
+      radial-gradient(1px 1px at 88% 29%, #bfe6ee, transparent),
+      radial-gradient(1px 1px at 33% 88%, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 95% 71%, #fff, transparent),
+      radial-gradient(1px 1px at 6% 92%, #fff, transparent);}
+
+  .frame{max-width:680px;margin:0 auto;padding:0 26px 130px;}
+
+  /* hero */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    align-items:center;text-align:center;padding:80px 24px 60px;}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;color:var(--signal);
+    text-transform:uppercase;margin-bottom:36px;opacity:0;animation:rise .9s ease forwards .2s;}
+  .eyebrow .lock{color:var(--alert);}
+  .record{width:158px;height:158px;margin-bottom:14px;
+    filter:drop-shadow(0 0 22px rgba(227,189,107,.35));animation:spin 150s linear infinite;}
+  .record-wrap{opacity:0;animation:fade 1.4s ease forwards .35s;}
+  .title{font-family:var(--display);font-weight:600;font-size:clamp(58px,15vw,130px);
+    letter-spacing:.14em;line-height:.92;margin:18px 0 4px;color:var(--bone);text-indent:.14em;
+    opacity:0;animation:rise 1s ease forwards .55s;}
+  .title-jp{font-family:var(--mono);font-weight:500;font-size:14px;letter-spacing:.6em;
+    color:var(--gold);text-indent:.6em;margin-bottom:30px;opacity:0;animation:rise 1s ease forwards .7s;}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--bone-dim);
+    margin-bottom:22px;opacity:0;animation:rise 1s ease forwards .82s;}
+  .logline{max-width:560px;font-family:var(--serif);font-size:18px;color:var(--bone-dim);
+    line-height:2.1;opacity:0;animation:rise 1s ease forwards .95s;}
+  .logline em{color:var(--gold);font-style:normal;}
+  .toc{margin-top:42px;opacity:0;animation:rise 1s ease forwards 1.15s;
+    font-family:var(--mono);font-size:12px;letter-spacing:.18em;line-height:2.4;color:var(--dim);}
+  .toc a{color:var(--signal);text-decoration:none;border-bottom:1px solid transparent;}
+  .toc a:hover,.toc a:focus-visible{border-bottom-color:var(--signal);}
+  .scroll-cue{margin-top:48px;font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--dim);
+    opacity:0;animation:fade 1s ease forwards 1.4s, bob 2.6s ease-in-out infinite 1.6s;}
+
+  /* act divider */
+  .act{margin:120px 0 0;text-align:center;}
+  .act-no{font-family:var(--mono);font-size:12px;letter-spacing:.4em;color:var(--signal);margin-bottom:10px;}
+  .act-title{font-family:var(--serif);font-weight:600;font-size:clamp(26px,6vw,38px);
+    letter-spacing:.22em;text-indent:.22em;color:var(--bone);margin:0;}
+  .act-rule{width:1px;height:48px;background:var(--gold-dim);margin:26px auto 0;}
+
+  /* chapter */
+  .chapter{margin:0 0 30px;padding-top:72px;}
+  .chap-head{text-align:center;margin-bottom:50px;}
+  .chap-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.28em;color:var(--signal-dim);
+    text-transform:uppercase;margin-bottom:18px;}
+  .chap-num{font-family:var(--mono);font-size:13px;letter-spacing:.5em;color:var(--gold);
+    text-indent:.5em;margin-bottom:12px;}
+  .chap-title{font-family:var(--serif);font-weight:600;font-size:clamp(34px,8vw,52px);
+    letter-spacing:.18em;text-indent:.18em;color:var(--bone);margin:0;line-height:1.3;}
+  .chap-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--dim);margin-top:16px;}
+  .chap-rule{width:46px;height:1px;background:var(--gold-dim);margin:24px auto 0;}
+
+  .prose p{text-indent:1em;margin:0 0 1.5em;font-size:19px;line-height:2.15;color:var(--bone);}
+  .prose p.tight{margin-bottom:.5em;}
+  .prose p.noind{text-indent:0;}
+
+  .epigraph{font-family:var(--serif);font-style:italic;font-weight:500;text-align:center;
+    color:var(--gold);font-size:21px;line-height:1.9;margin:36px auto 40px;max-width:540px;text-indent:0;}
+
+  .insert{font-family:var(--mono);border:1px solid var(--signal-dim);border-left:3px solid var(--signal);
+    background:rgba(116,212,230,.04);border-radius:2px;padding:18px 20px;margin:30px 0;
+    font-size:14px;color:var(--signal);text-indent:0;}
+  .insert .lbl{color:var(--dim);letter-spacing:.2em;font-size:10.5px;display:block;margin-bottom:10px;text-transform:uppercase;}
+  .insert .row{color:var(--bone);letter-spacing:.04em;line-height:1.95;}
+  .insert .row .v{color:var(--signal);}
+  .alert-box{font-family:var(--mono);border:1px solid var(--alert);border-left:3px solid var(--alert);
+    background:rgba(232,105,95,.06);border-radius:2px;padding:18px 20px;margin:30px 0;
+    font-size:14px;color:var(--alert);text-indent:0;}
+  .alert-box .lbl{letter-spacing:.2em;font-size:10.5px;display:block;margin-bottom:10px;text-transform:uppercase;color:var(--alert);}
+  .alert-box .row{color:var(--bone);letter-spacing:.04em;line-height:1.95;}
+
+  /* diagrams */
+  .fig{border:1px solid var(--line);border-radius:3px;background:rgba(10,14,26,.55);
+    padding:18px 14px 10px;margin:34px 0;}
+  .fig svg{width:100%;height:auto;display:block;}
+  .fig-cap{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--dim);
+    text-align:center;margin:8px 0 4px;}
+
+  .chap-end{text-align:center;color:var(--gold-dim);font-family:var(--mono);font-size:12px;
+    letter-spacing:.3em;margin:48px 0 0;}
+
+  .endcard .smash{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--dim);margin-bottom:30px;}
+  .endcard{text-align:center;margin-top:100px;padding-top:60px;border-top:1px solid var(--line);}
+  .endcard .mark{font-family:var(--display);font-size:clamp(40px,11vw,76px);letter-spacing:.22em;
+    text-indent:.22em;color:var(--bone);}
+  .endcard .fin{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--gold);margin-top:24px;}
+  .endcard .cont{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--dim);margin-top:18px;line-height:2.2;}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  @keyframes fade{from{opacity:0;}to{opacity:1;}}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+
+  @media (max-width:560px){
+    body{font-size:18px;}
+    .prose p{font-size:18px;line-height:2.1;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;}
+    .eyebrow,.record-wrap,.title,.title-jp,.kicker,.logline,.toc,.scroll-cue{opacity:1;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow"><span class="lock">●</span>&nbsp; 極秘 // DEEP SPACE NETWORK ── 受信記録 No.0001</div>
+  <div class="record-wrap">
+    <svg class="record" viewBox="0 0 200 200" role="img" aria-label="ゴールデンレコードのパルサーマップ">
+      <defs><radialGradient id="disc" cx="50%" cy="45%" r="65%">
+        <stop offset="0%" stop-color="#f5dd9e"/><stop offset="55%" stop-color="#e3bd6b"/><stop offset="100%" stop-color="#7c6531"/>
+      </radialGradient></defs>
+      <circle cx="100" cy="100" r="92" fill="none" stroke="url(#disc)" stroke-width="1.4"/>
+      <circle cx="100" cy="100" r="78" fill="none" stroke="#e3bd6b" stroke-width="1" opacity=".55"/>
+      <circle cx="100" cy="100" r="40" fill="none" stroke="#e3bd6b" stroke-width="1" opacity=".4"/>
+      <circle cx="100" cy="100" r="6" fill="none" stroke="#f5dd9e" stroke-width="1.4"/>
+      <g stroke="#f5dd9e" stroke-width="1" opacity=".85">
+        <line x1="100" y1="100" x2="100" y2="22"/><line x1="100" y1="100" x2="148" y2="38"/>
+        <line x1="100" y1="100" x2="176" y2="86"/><line x1="100" y1="100" x2="164" y2="140"/>
+        <line x1="100" y1="100" x2="120" y2="178"/><line x1="100" y1="100" x2="64" y2="172"/>
+        <line x1="100" y1="100" x2="28" y2="132"/><line x1="100" y1="100" x2="26" y2="74"/>
+        <line x1="100" y1="100" x2="52" y2="34"/><line x1="100" y1="100" x2="138" y2="160"/>
+      </g>
+    </svg>
+  </div>
+  <h1 class="title">ORPHEUS</h1>
+  <div class="title-jp">オルフェウス</div>
+  <div class="kicker">長編小説 ／ 全十二章</div>
+  <p class="logline">かつて人類は、星々へ<em>黄金の声</em>を放った。<br>半世紀ののち、その声は ── <em>人類の明日</em>を燃やして ── 帰ってくる。</p>
+  <nav class="toc" aria-label="目次">
+    第一幕　<a href="#ch1">一 静寂</a> ／ <a href="#ch2">二 帰還</a> ／ <a href="#ch3">三 像</a><br>
+    第二幕　<a href="#ch4">四 航跡</a> ／ <a href="#ch5">五 黄昏</a> ／ <a href="#ch6">六 群衆</a> ／ <a href="#ch7">七 鏡</a> ／ <a href="#ch8">八 海</a><br>
+    第三幕　<a href="#ch9">九 署名</a> ／ <a href="#ch10">十 送信</a> ／ <a href="#ch11">十一 黄金の声</a> ／ <a href="#ch12">十二 残響</a>
+  </nav>
+  <div class="scroll-cue">▼ 読み進める</div>
+</header>
+
+<main class="frame">
+
+  <!-- ============ 第一幕 ============ -->
+  <div class="act">
+    <div class="act-no">第 一 幕</div>
+    <h2 class="act-title">静寂と帰還</h2>
+    <div class="act-rule"></div>
+  </div>
+
+  <!-- 第一章 -->
+  <section class="chapter" id="ch1">
+    <div class="chap-head">
+      <div class="chap-eyebrow">モハーヴェ砂漠 — 深宇宙通信網</div>
+      <div class="chap-num">第一章</div>
+      <h2 class="chap-title">静寂</h2>
+      <div class="chap-meta">読了 約10分</div>
+      <div class="chap-rule"></div>
+    </div>
+    <div class="prose">
+      <p>砂漠の夜は、音を吸い込む。</p>
+      <p>モハーヴェの冷えた砂の上に、二十数基の巨大なパラボラアンテナが、空へ向かって口を開けていた。昼の熱を失った金属は月光の下で青白く沈み、まるで太陽を忘れた向日葵のように、いっせいに同じ方角を仰いでいる。風が金網を低く鳴らすほかには、なんの音もない。コヨーテすら、この谷には近寄らないと言われていた。電波を守るため、半径数十キロにわたって人間の営みが薄められた土地。深宇宙通信網――人類が宇宙へ放った機械たちの、最後の耳である。</p>
+      <p>管制棟のなかで、カイ・ノヴァクは欠伸を噛み殺した。二十四歳、当直は三年目になる。深夜のシフトは世界でいちばん退屈な仕事だと、彼はずっと思っていた。なにしろここでの仕事は「待つこと」だ。何十億キロの彼方を漂う探査機が、気の遠くなる歳月をかけて送ってよこす、針の先ほどの囁きを、ただ待ちつづける。受信する信号の強さは、雪のひとひらが地面に落ちるときのエネルギーよりも、まだ弱い。それを拾うために、これだけの皿が空を仰いでいる。</p>
+      <p>就職が決まったとき、祖母は「宇宙の電話番ね」と笑った。当たらずとも遠からず、とカイは思う。ただしこの電話は、こちらから掛け直すのに往復で何十時間もかかるし、向こうの相手はみんな、五十年も前に生まれた機械の老人たちだ。耳に挿したイヤホンからは、宇宙そのものの息づかいのような、低い砂嵐の音だけが流れていた。彼はそれを聴きながら眠気と戦うのが癖だった。星々の雑音は、雨音に少しだけ似ている。</p>
+      <p>管制室の奥の壁には、歴代ミッションの銘板が並んでいる。任務を終えた機械たちの、いわば墓碑銘だ。だがこの施設の流儀では、墓碑には二種類あった。「終了」と「沈黙」。燃え尽きた機械は終了の棚に、ただ応答しなくなった機械は沈黙の棚に並ぶ。沈黙の棚の機械たちは、書類の上では今も任務中だった。誰も受信できない報告を、律儀に送りつづけているかもしれないからだ。オルフェウス一号の銘板は、その沈黙の棚の、いちばん古い列にあった。</p>
+      <p>カイは時々、夜のいちばん深い時間に、その壁の前に立つことがあった。祖母の家の柱時計を思い出すからだ。誰も見ていなくても、振り子は揺れ、時を打つ。聞く者のいない音を、鳴らしつづける。宇宙に散らばった機械の老人たちも、きっと同じだと彼は思っていた。聞き手を失っても、報告をやめない。それはどこか、祈りに似ていた。</p>
+      <p>午前三時。コーヒーはとうに冷めている。</p>
+      <p>最初の警告灯が点ったとき、カイは画面を見てもいなかった。警告そのものは珍しくない。宇宙線の悪戯、装置の癇癪、近くを横切る人工衛星。たいていは三十秒で消える。だが二つ目で、彼は顔を上げた。三つ目で、イヤホンを引き抜いた。四つ目、五つ目――警告は連鎖し、管制室の壁面いっぱいの画面が、次々と同じ一点を指しはじめた。</p>
+      <p>未確認の追尾対象。太陽系のいちばん外側――冥王星よりも、はるか遠く、太陽の声すら風にかき消される縁から――何かが、こちらへ向かってくる。</p>
+      <p>カイは咄嗟に、隕石か彗星の類いを疑った。外縁から落ちてくる氷の塊なら、年に何度も観測される。だが数値を読んで、彼の指が止まった。対象は、減速していた。</p>
+      <p>落ちてくるものは、加速する。太陽に引かれて、速くなる。それが重力というものだ。減速するためには、意思と、それを実行する力がいる。漂流物は、ブレーキを踏まない。</p>
+      <p>彼は反射的に、軌道要素を照合データベースに流し込んだ。人類がこれまで宇宙へ放った、すべての機械の名簿。応答は、一瞬で返ってきた。</p>
+      <div class="insert">
+        <span class="lbl">照合結果</span>
+        <div class="row">識別 ─ <span class="v">ORPHEUS-1</span></div>
+        <div class="row">打ち上げ ─ <span class="v">西暦 1977 年 8 月</span></div>
+        <div class="row">設計仕様 ─ <span class="v">太陽系離脱・回収想定なし</span></div>
+        <div class="row">最終交信 ─ <span class="v">19 年前（送信機の電力枯渇により途絶）</span></div>
+      </div>
+      <p>オルフェウス一号。</p>
+      <p>その名前を、カイは研修で習っていた。半世紀前に打ち上げられた、外惑星探査機。木星と土星の写真を撮り、その重力を踏み台にして、太陽系の外へ放り出された機械。片道分の燃料しか持たず、二度と帰らない設計の――いわば、人類が宇宙へ放った、帰らないことを約束された手紙。教科書のページの隅で、それはとっくに「過去」の棚に並んでいた。十九年前に電池が尽き、沈黙し、いまも闇のどこかを外へ外へと漂っているはずの、もの言わぬ漂流者。</p>
+      <p>その漂流者が、いま、こちらへ向かって、ブレーキを踏んでいる。</p>
+      <p>カイは画面に顔を近づけ、軌道ベクトルを指でそっとなぞった。間違いを探した。符号の反転、座標系の取り違え、誰かの悪質なシミュレーションの混入。なにもなかった。矢印は迷うことなく、まっすぐ地球を指していた。</p>
+      <div class="fig">
+        <svg viewBox="0 0 760 430" role="img" aria-label="オルフェウス一号の帰還軌道図">
+          <defs>
+            <radialGradient id="sun1" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fdeec0"/><stop offset="60%" stop-color="#e3bd6b"/><stop offset="100%" stop-color="#7c6531"/>
+            </radialGradient>
+            <marker id="arrowC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#e8695f"/>
+            </marker>
+          </defs>
+          <!-- orbits -->
+          <g fill="none" stroke="#2a3550" stroke-width="1">
+            <circle cx="150" cy="215" r="42"/>
+            <circle cx="150" cy="215" r="86"/>
+            <circle cx="150" cy="215" r="138"/>
+            <circle cx="150" cy="215" r="196"/>
+          </g>
+          <!-- heliopause -->
+          <ellipse cx="170" cy="215" rx="430" ry="208" fill="none" stroke="#3f7e8c" stroke-width="1" stroke-dasharray="2 7" opacity=".8"/>
+          <!-- sun -->
+          <circle cx="150" cy="215" r="13" fill="url(#sun1)"/>
+          <!-- planets -->
+          <circle cx="192" cy="215" r="4.5" fill="#74d4e6"/>
+          <circle cx="150" cy="129" r="5.5" fill="#c9a06a" opacity=".9"/>
+          <circle cx="52"  cy="312" r="5" fill="#d8c89a" opacity=".9"/>
+          <circle cx="150" cy="411" r="4.5" fill="#7fa7d8" opacity=".9"/>
+          <!-- outbound (1977-) gold dashed -->
+          <path d="M192 215 Q236 150 150 132 Q70 116 60 200 Q160 196 290 178 Q470 152 700 120"
+                fill="none" stroke="#e3bd6b" stroke-width="1.8" stroke-dasharray="6 6" opacity=".85"/>
+          <!-- inbound (now) red solid -->
+          <path d="M716 300 Q520 318 360 280 Q250 252 196 220"
+                fill="none" stroke="#e8695f" stroke-width="2.4" marker-end="url(#arrowC)"/>
+          <!-- probe dot -->
+          <circle cx="430" cy="294" r="5" fill="#e8695f">
+            <animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/>
+          </circle>
+          <!-- labels -->
+          <g font-family="'M PLUS 1 Code',monospace">
+            <text x="150" y="252" font-size="11" fill="#7884a0" text-anchor="middle">太陽</text>
+            <text x="196" y="200" font-size="11.5" fill="#74d4e6">地球</text>
+            <text x="160" y="120" font-size="11" fill="#9a814a">木星</text>
+            <text x="40" y="334" font-size="11" fill="#9a814a">土星</text>
+            <text x="162" y="416" font-size="11" fill="#7884a0">海王星</text>
+            <text x="470" y="108" font-size="11.5" fill="#e3bd6b">往路（1977〜）── 約半世紀</text>
+            <text x="452" y="336" font-size="11.5" fill="#e8695f">復路（現在）── 減速しながら接近中</text>
+            <text x="586" y="396" font-size="10.5" fill="#3f7e8c">ヘリオポーズ（太陽圏の縁）</text>
+          </g>
+        </svg>
+        <div class="fig-cap">FIG.01 — ORPHEUS-1 帰還軌道 ／ 往路は記録と一致、復路は説明不能</div>
+      </div>
+      <p>独りで抱えるには、大きすぎる矢印だった。カイは規程を一つ飛ばして、地球の裏側にいる同業者を頼った。深宇宙通信網は三つの大陸に耳を持つ。地球が自転しても、空のどこかを誰かが聴いていられるように。回線の向こうのキャンベラの当直は、最初は笑った。三分後、笑うのをやめた。マドリードの当直は、最初から笑わなかった。彼女は黙って自局のアンテナを向け、二分間の受信ののち、一言だけ返してきた。〈見えている。神様、これは何〉</p>
+      <p>三つの大陸の皿が、同じ一点を向いた。窓の外で、巨大なモーターの低い唸りが砂漠の夜気を震わせ、二十数基のパラボラがいっせいに首を巡らせていく。その光景を、カイは一生忘れないだろうと思った。人類の耳という耳が、いま、半世紀前に送り出した放蕩息子の足音へ、いっせいに澄まされていた。</p>
+      <p>もうひとつ、おかしなことがあった。十九年前に死んだはずの送信機が、生きていた。対象は微弱な信号を発しつづけている。それも、打ち上げ当時の周波数で、当時の形式で――まるで、五十年前の挨拶の続きを話すように。</p>
+      <p>信号の中身は、まだ何もなかった。搬送波だけ。意味を載せていない、ただの「通じています」という音。カイはそれをヘッドホンで聴いてみた。砂嵐のような宇宙雑音の底に、針のように細い、安定した音がひとすじ。教科書で習った周波数。博物館で聴いた音。死んだはずの機械の、生きている声。彼は気づくと、ヘッドホンを両手で押さえつけていた。腕の産毛が、全部立っていた。それは怖さというより――呼ばれている、という感覚に近かった。</p>
+      <p>カイは立ち上がり、また座った。手順書を頭のなかでめくる。深夜の当直員が、これほどの異常を最初に掴んだときの手順。まず上長へ。確証がなければ恥をかく。確証を待てば手遅れになるかもしれない。彼は唾を飲み、机の端の、ほとんど使ったことのない内線受話器を取った。呼び出し音が、三度。四度。</p>
+      <p class="tight">「……タチバナです」と、眠りの底から引き上げられた声が応えた。</p>
+      <p>「カイです。夜分すみません。あの――確認していただきたいものが」</p>
+      <p class="tight">「画面に出して」</p>
+      <p>「もう出ています。第三系列、追尾番号〇〇一」彼は一度、言葉を切った。言ってしまえば、もう戻れない気がした。窓の外で、二十数基のアンテナが、いっせいに同じ一点を見つめていた。送り出したものは、戻ってこない。それがこの場所の、いちばん静かな約束だったはずだ。</p>
+      <p>「博士。オルフェウスが――帰ってきます」</p>
+      <p>受話器の向こうで、長い沈黙があった。やがて、衣擦れの音。車のキーを掴む音。それから、さっきまでの眠気が嘘のように醒めた声が言った。</p>
+      <p class="tight">「二十分で行く。誰にも言わないで。――いいえ」</p>
+      <p>間があった。</p>
+      <p class="noind">「……コーヒーを淹れておいて。濃いのを。長い夜になる」</p>
+    </div>
+    <div class="chap-end">── 第一章 了 ──</div>
+  </section>
+
+  <!-- 第二章 -->
+  <section class="chapter" id="ch2">
+    <div class="chap-head">
+      <div class="chap-eyebrow">隔離ラボ — 三日後</div>
+      <div class="chap-num">第二章</div>
+      <h2 class="chap-title">帰　還</h2>
+      <div class="chap-meta">読了 約10分</div>
+      <div class="chap-rule"></div>
+    </div>
+    <div class="prose">
+      <p>アヤ・タチバナは、四十一歳にして初めて、自分の専門が役に立たない瞬間に立ち会っていた。</p>
+      <p>軌道力学。それは彼女の母語のようなものだった。質量と速度と重力。三つの言葉さえあれば、宇宙のあらゆる動きは文章になる。彗星の尾の先まで、彼女は読むことができた。だが主管制室の画面に並ぶこのデータは、文法そのものが壊れていた。打ち上げ時の燃料は片道分。方向を変えるための推進剤など、最初から積んでいない。なのにオルフェウスは、太陽系の外で、たしかに曲がった。何かが――あるいは誰かが――あれを掴んで、こちらへ投げ返したかのように。</p>
+      <p>「故障だろう」と、ディレクターのコールは初日に言った。「五十年前のおもちゃだ。誰かのいたずらか、ゴーストエコーかもしれん」</p>
+      <p>「ゴーストは、減速しません」とアヤは返した。それから三日間、誰もその先を言えずにいる。</p>
+      <p>回収そのものは、拍子抜けするほど従順だった。オルフェウスは月の手前で自ら速度を殺し、まるで五十年ぶりに帰宅した旅人が玄関で靴を揃えるように、回収機のアームのなかへ静かに収まった。協力的、と報告書には書かれた。アヤはその言葉に、うまく名づけられない寒気を覚えた。機械は協力しない。協力というのは、こちらの意図を理解した者だけがすることだ。</p>
+      <p>回収の中継は、世界中が見ていた。軌道上で回収機のアームが伸び、傷だらけの探査機を捕まえる、その数分間。視聴数は月面着陸の記録を塗り替えた。だが本当に奇妙な出来事は、中継には映っていない。回収機を操作した飛行士が、帰還後の報告会で、ためらいながら証言したのだ。接近の最中、オルフェウスの観測カメラの首が、ゆっくりと動いて、こちらを追尾しつづけていた、と。カメラを駆動する電力の源は、十九年前に死んでいるはずだった。「見られている感じがした」と飛行士は言った。「点検される側は、こちらだという感じが」。報告書のその一行は、上層部の判断で削除された。だが削除された一行ほど、よく広まるものはない。</p>
+      <p>そしていま、隔離ラボのガラスの向こうに、それは横たわっている。</p>
+      <p>船体は痛々しかった。半世紀ぶんの星間塵が、装甲の表面を砂で磨いたように削っていた。高利得アンテナの皿は、高熱を浴びたように縁から歪み、半ば溶け落ちている。脚部の一本は根元から失われていた。それは長い、長い旅をしてきた機械の姿だった。ここまでは、いい。ここまでは、物語の通りだ。</p>
+      <p>ただ一点――側面に留められた金色の円盤だけが、無傷だった。</p>
+      <p>傷ひとつ、塵ひとつない。打ち上げた日のままに。いや、と、ガラスに額を寄せてアヤは思った。それ以上だ。あの盤は、新品よりも新しく見える。まるでつい今しがた、誰かが磨き上げたばかりのように。</p>
+      <p>彼女はオルフェウスがどんな機械かを、誰よりもよく知っていた。子どものころ、科学館の暗い展示室でこの探査機の物語に出会い、恋に落ちて、この仕事を選んだのだ。あれは、ただの観測機ではない。金色のレコードを一枚、抱いて飛んだ。人類からの手紙――地球の雨音と波の音、子どもの笑い声、五十五の言語の挨拶、クジラの歌、一人の人間の心臓の鼓動までを刻みつけた、宇宙への自己紹介状。〈もし誰かが、これを見つけたなら〉という、片想いのような祈りを乗せて。</p>
+      <p>その盤に最後の声を吹き込んだ女性が、いま、車椅子で隔離ラボへ運び込まれてくる。</p>
+      <p>エレナ・ヴォス博士、七十六歳。一九七七年の夏、まだ二十六だった彼女は、レコード制作チームの末席にいた。技術者たちが「最後に数十秒、余白がある」と気づいたとき、マイクを向けられたのが、たまたまいちばん若かった彼女だった。なんでもいい、人類からの一言を。彼女は少し笑って、それから、こう囁いたという。</p>
+      <p class="epigraph">「こんにちは。もし、これを聴いているなら ──<br>わたしたちは、ひとりじゃないと信じてる」</p>
+      <p>もうひとつ、記録に残っていない話があった。本人が、ラボへ向かう廊下で、ぽつりとアヤに話したのだ。封印の直前、彼女は周囲の目を盗み、白手袋を外して、盤面の余白に指を一本そっと押しつけた。指紋をひとつ、残した。〈記念に〉と。誰にも言わなかった。五十年のあいだ、それは宇宙と彼女だけの、小さな秘密だった。</p>
+      <p>「だからね、博士」と老女は車椅子の上で、悪戯っぽく目を細めた。「あの子の盤のどこかに、わたしがいるのよ。世界でいちばん遠くまで行った指紋。墓石より、よほど上等でしょう」</p>
+      <p>エレナ・ヴォスの五十年は、あの一言に振り回された五十年でもあった。盤の内容が公表されると、「人類の声」になった若い研究者のもとには、賞賛と批判が同じ束で届いた。なぜその言語なのか。なぜ専門家でもない若手なのか。なぜ「信じてる」などという、検証のしようもない言葉を宇宙に放ったのか。彼女は数年で表舞台を降り、海洋音響学の研究室に戻り、クジラの歌を録りつづける一生を選んだ。盤に刻んだ歌の、続きを集めるみたいに。夫を見送り、引退し、海辺の小さな家で暮らしていた彼女を、半世紀ぶりに政府の車が迎えに来たとき、老女は荷物より先に、一つだけ訊いたという。「あの子、ちゃんと帰ってきたの? 迷子にならずに?」</p>
+      <p>ガラスの内側で、マニピュレータが円盤をそっと外し、検分台に載せた。高解像度カメラが盤面を嘗めるように走査していく。エレナはモニタに顔を寄せ、震える指で、ある一点を探した。技師が倍率を上げる。さらに上げる。彼女は何度も、何度も、隅々まで探した。</p>
+      <p>指紋は、なかった。</p>
+      <p>油脂の痕跡も、拭き取りの筋も、何もない。盤面は分子のレベルまで清潔だった。まるで、誰かがそれを見つけ、丁寧に、丁寧に、拭き取ったあとのように。</p>
+      <p>「……誰が」と、エレナは掠れた声で言った。その声から、さっきまでの悪戯っぽさは消えていた。「誰が、これを拭いたの」</p>
+      <p>誰も答えなかった。塵は半世紀かけて船体を削った。だが盤だけは新品になって帰ってきた。それが意味することを、口に出せる者はいなかった。あれは「見つけられた」のだ。見つけられ、外され、検められ――そして、戻された。</p>
+      <p>その問いに答えるかわりに、解析端末がやわらかな電子音を鳴らした。機体内部時計の読み出しが、完了したのだ。</p>
+      <p>探査機は心臓の鼓動のように、自らの稼働時間を数えつづける。地球の暦とは独立した、機械自身の主観時間。五十年前に零から数えはじめた数字は、五十年ぶんであるはずだった。アヤは画面を見て、息を止めた。</p>
+      <div class="alert-box">
+        <span class="lbl">⚠ 異常値 — 機体内部時計</span>
+        <div class="row">ミッション経過時間 ─ 11,400 年 （± 誤差 不明）</div>
+        <div class="row">参考：地球時間経過 ─ 49 年 10 ヶ月</div>
+      </div>
+      <p>「桁を、間違えてる」とコールが低く言った。</p>
+      <p>「機械は」とアヤは画面から目を離さずに答えた。「桁を、間違えません」</p>
+      <p>部屋の空気が、一段冷えた。時計は嘘をつかない。時計はただ、自分が生きた時間を数えるだけだ。そしてこの機械は、一万一千四百年を生きたと言っている。私たちが五十年を生きるあいだに。</p>
+      <p>もちろん、全員が疑った。疑うのが仕事だった。物理班は三日かけて、時計を三つの別の方法で検算した。発振器の結晶の磨耗。原子力電池の同位体の減り方。船体素材が宇宙線で変質した深さ。時計が狂っているだけなら、これらは「五十年ぶん」を示すはずだった。結果は、夜半に出た。三つの独立した証人は、口を揃えた。磨耗も、減衰も、変質も――一万年の桁を、指していた。この機械は、たしかにその歳月を生きている。私たちの五十年の、どこか外側で。</p>
+      <p>あれは五十年の旅をしてきたのではない。一万年以上、どこかにいた。私たちの時間の流れの、外側のどこかに。そして――帰ってきた。傷だらけの体で、新品の手紙を抱えて。誰かに、指紋を拭かれて。</p>
+      <p>アヤはガラス越しに、もう一度オルフェウスを見た。歪んだアンテナ。失われた脚。沈黙した機械の老人。だがその沈黙は、もう昨日までの沈黙とは違って聞こえた。</p>
+      <p>何を見てきたの、と彼女は声に出さずに訊いた。</p>
+      <p>答えの代わりに、検分台の上の黄金盤が、照明を受けて、静かに光った。</p>
+    </div>
+    <div class="chap-end">── 第二章 了 ──</div>
+  </section>
+
+  <!-- 第三章 -->
+  <section class="chapter" id="ch3">
+    <div class="chap-head">
+      <div class="chap-eyebrow">解析室 — 深夜</div>
+      <div class="chap-num">第三章</div>
+      <h2 class="chap-title">像</h2>
+      <div class="chap-meta">読了 約10分</div>
+      <div class="chap-rule"></div>
+    </div>
+    <div class="prose">
+      <p>復号は、画像から始まった。</p>
+      <p>一九七七年、人類はあの盤に、百十五枚の画像を焼き込んだ。音の溝に画像を畳み込む、当時としては曲芸のような技術だった。地球の写真。海。DNAの螺旋。数式。食卓を囲む家族。学校へ向かう子どもたちの顔。受け取る誰かが、順に読み解けるように。一枚目は復号の正しさを確かめるための校正用の円。それが真円に見えたなら、あなたの解読は正しい、という意味になる。</p>
+      <p>解析室は、奇妙な熱気と静けさが同居していた。本来なら歓声が上がっていい夜だった。五十年前の技術者たちが音の溝に隠した画像を、その孫の世代が掘り出していく。タイムカプセルの開封。だが誰も声を上げなかった。盤は無傷すぎ、時計は狂いすぎ、指紋は消えすぎていた。めでたさの足元を、ずっと冷たい水が流れていた。エレナだけが、スピーカーから流れる確認音に、時々目を細めた。クジラの歌の断片が流れたとき、彼女は小さく言った。「この子の声、覚えてるわ。録った日は、霧だった」</p>
+      <p>アヤはそれを一枚ずつ、画面に呼び出していった。深夜の解析室には、彼女とエレナ、カイ、それに記録係の技師が二人。一枚目、校正用の円。真円だった。二枚目、太陽系の図。正常。三枚目、四枚目――すべて、五十年前の記録のとおり。百十五枚、欠けることなく、色褪せることもなく、そこにあった。</p>
+      <p>「綺麗ね」とエレナが囁いた。「焼いたときより、綺麗」</p>
+      <p>その言葉が合図だったかのように、カウンターが、百十五で止まらなかった。</p>
+      <div class="alert-box">
+        <span class="lbl">⚠ 復号フレーム数 — 想定超過</span>
+        <div class="row">115 ／ 116 ／ 117 ／ 118 …… <b>増えつづけている</b></div>
+      </div>
+      <p>「待って」とアヤは言った。「総数は百十五のはず――」</p>
+      <p>「溝が深いんです」と技師が掠れた声で言った。「元の溝の、下に。もう一層、刻まれてる。俺たちの彫りじゃ、ない」</p>
+      <p>誰も焼いていない画像が、盤の奥から浮かび上がってきた。</p>
+      <p>百十六枚目――地球。青く、美しい。だが、どこかがおかしい。アヤは目を凝らし、すぐに気づいた。海岸線が、違う。フロリダ半島が痩せ細っている。ベンガル湾が内陸まで食い込んでいる。見慣れた都市のいくつもが、青の下に沈んでいた。</p>
+      <p>百十八枚目――夜の地球。本来なら金色の血管のように輝くはずの、街の灯の網。それが、ほとんど消えていた。大陸はただの黒い影で、わずかに残る光の粒が、かえって暗さを際立たせていた。</p>
+      <p>「合成だ」とコールが言った。いつの間にか、部屋の入口に立っていた。「悪趣味な合成写真だ。誰かが俺たちを揺さぶろうと――」</p>
+      <p>「画素の癖が、うちのカメラと同じです」と技師が遮った。「オルフェウス自身の観測カメラの癖と。これは、あの子が……撮ったものです」</p>
+      <p>外惑星を撮るために作られたカメラが、撮るはずのない地球を撮っていた。まだ来ていない、地球を。アヤの背筋を、冷たいものが這い上がった。これは予言なのか。記録なのか。区別をつける方法を、彼女は持っていなかった。</p>
+      <p>画像は、続いた。百二十一枚目、錆びた船が整然と並ぶ、干上がった港。百二十四枚目、机と椅子だけが残された、誰もいない教室。百三十枚目――それが一番こたえた、と後にカイは語っている――どこかの家の小さな庭。手入れされた花壇。物干しに、洗濯物が一枚だけ残っている。破滅の絵ではなかった。破滅の「あと」ですらない。ただ、人がゆっくりといなくなっていく世界の、誰かが最後まで暮らしていた庭。それらの写真は声高に何も言わなかった。言わないことが、いちばん雄弁だった。</p>
+      <p>そして、最後の一枚で、解析室の空気が凍った。</p>
+      <p>そこに写っていたのは、この部屋だった。</p>
+      <p>この解析室。並んだモニタ。冷めたコーヒーの紙コップ。画面を覗き込む、アヤとエレナの後ろ姿。エレナの肩に掛かったショールの、皺のひとつまで。それは、たった今の、この瞬間を――部屋の内側から撮った、一枚だった。</p>
+      <p>「これ……今でしょう」とエレナが口を押さえた。「今の、わたしたち」</p>
+      <p>アヤは咄嗟に振り返った。視線の先、画像の撮影角度が示す一点。ガラスの向こう。検分台の上の、傷だらけのオルフェウス。その観測カメラの、小さな黒いレンズが、まっすぐこちらを向いていた。</p>
+      <p>「電源は切ってあります」とカイが言った。声が裏返っていた。「切って、あるんです。物理的に。なのに――」</p>
+      <p>死んだはずの一台の機械が、たしかにこちらを、見つめ返していた。</p>
+      <p>音声トラックの復号が終わったのは、それから一時間後のことだ。誰も帰ろうとは言い出さなかった。スピーカーから、半世紀前の挨拶が次々とこぼれ出た。五十五の言語の「こんにちは」。アッカド語の祈りのような響き。少年の声の英語。クジラの歌。雨の音。一人の人間の、心臓の鼓動。そして最後に、若き日のエレナの声が、あの言葉を囁いた。</p>
+      <p class="tight">〈こんにちは。もし、これを聴いているなら――わたしたちは、ひとりじゃないと信じてる〉</p>
+      <p>録音は、そこで終わるはずだった。五十年前、技師が封をしたのは、その直後だ。けれど、続いた。</p>
+      <p>三秒の、無音。テープの空白ではない。マイクの前で、誰かが黙っている種類の無音だった。それから、新しい音。</p>
+      <p>エレナの声――まぎれもなく、エレナの声だ。あの録音と同じ、二十六歳の、若い声。だが彼女は喋っていない。本人はいま、ここで、両手で口を押さえ、ただ首を横に振っている。盤のなかの彼女が、半世紀前には吹き込まなかった言葉を、彼女自身の声で、告げた。</p>
+      <div class="alert-box">
+        <span class="lbl">⚠ 未登録トラック — 復号</span>
+        <div class="row">……聞こえている。</div>
+        <div class="row" style="opacity:.55;">（三秒の沈黙）</div>
+        <div class="row">もう、送らないでくれ。</div>
+      </div>
+      <p>スピーカーが沈黙したあとも、誰も、動けなかった。</p>
+      <p>「録音の末尾に」と、ようやく技師が言った。「まだ、何か。雑音じゃない。規則的です」</p>
+      <p>トラックの末尾、雑音の底に、規則正しいパルスが沈んでいた。盤の冒頭に刻まれた数学の規約――一九七七年に人類自身が定めた、画像と数値の読み方――に従って、アヤはそれを震える手で変換した。数字の列は、二つの意味に結晶した。地球上の、ある一点の座標。そして、ひとつの日付。</p>
+      <div class="insert">
+        <span class="lbl">復号 — 埋め込み信号</span>
+        <div class="row">座標 ─ <span class="v">太平洋上の一点（公海・最寄りの陸地から約 1,900 km）</span></div>
+        <div class="row">日付 ─ <span class="v">十一日後</span></div>
+      </div>
+      <p>「場所と、日付」アヤは呟いた。「なんの日付なのか、私たちにはわからない。でも――向こうは、知ってる」</p>
+      <p>エレナが、ひとり静かに言った。「わたしたちは、こんにちは、と言っただけ。なのにあれは、もう送るな、と答えた。……あれは、返事じゃない。<span style="color:var(--gold)">警告</span>よ」</p>
+      <p>そのとき、ラボのモニタがいっせいに明滅した。計器の針が揺れ、隔離室の照明が一拍、落ちた。ガラスの向こうで――溶けて死んでいたはずのオルフェウスのアンテナが、淡い光を帯びていた。発信を、始めていた。地球のどこかではない。空の、どこか遠くへ向けて。</p>
+      <p>「止められるか」とコールが言った。</p>
+      <p>「電源が入っていないものを」とカイが答えた。「どうやって、止めるんですか」</p>
+      <p>同じころ、若い技師の一人が、震える指で、私用の端末に解析画像を写し取っていた。誰かに伝えなければ、という、それ自体は人間として正しい衝動だった。夜が明けるまでに、それは取り返しのつかない奔流になる。だが、この部屋の誰も、まだそれを知らない。</p>
+      <p>アヤの目は、画面の隅に釘づけだった。深宇宙監視網からの自動警報。太陽系の外縁。第一報と、同じ領域。</p>
+      <p>カイが息を切らして、追尾画面を呼び出した。</p>
+      <p class="tight">「博士、外縁に――また、来てます。もう一つ。同じ、帰還ベクトル」</p>
+      <p>彼は、声を落とした。</p>
+      <p>「今度は……減速していません」</p>
+      <p>画面の暗闇に、二つ目の光点が灯った。それはまっすぐ、地球を目指していた。</p>
+    </div>
+    <div class="chap-end">── 第三章 了 ──</div>
+  </section>
+
+  <!-- ============ 第二幕 ============ -->
+  <div class="act">
+    <div class="act-no">第 二 幕</div>
+    <h2 class="act-title">黄　昏</h2>
+    <div class="act-rule"></div>
+  </div>
+
+  <!-- 第四章 -->
+  <section class="chapter" id="ch4">
+    <div class="chap-head">
+      <div class="chap-eyebrow">接収 — 残り十日</div>
+      <div class="chap-num">第四章</div>
+      <h2 class="chap-title">航跡</h2>
+      <div class="chap-meta">読了 約10分</div>
+      <div class="chap-rule"></div>
+    </div>
+    <div class="prose">
+      <p>軍が来たのは、夜明けと同時だった。</p>
+      <p>黒い車列が砂漠の一本道を埋め、施設の門に新しい看板が掛けられた。立入禁止。撮影禁止。携帯端末は預かり制になり、廊下の角ごとに、名札のない男たちが立った。プロジェクトには暗号名がつき、アヤたちは一夜にして、自分たちの発見の「閲覧者」に格下げされた。</p>
+      <p>「協力に感謝する」と、新しく着任した調整官は言った。感謝、という言葉がこれほど冷たく聞こえたことはなかった。</p>
+      <p>それでも、解析は続いた。続けるしかなかった。答えのない問いを抱えたまま立ち止まれるほど、残された日数は多くない。座標の日付まで、あと十日。</p>
+      <p>最初の大きな発見は、航跡の復元だった。オルフェウスの航法記録――星の配置を頼りに自分の位置を確かめる、機械の航海日誌――を遡ると、往路の五十年は記録と寸分違わず一致した。木星。土星。太陽圏の縁。そこまでは、教科書どおりの旅。問題は、その先だった。</p>
+      <p>記録は、ある一点で途切れていた。欠損ではない。消去でもない。航法計算そのものが、そこで意味を失っていた。星々の配置が、一瞬でまったく別のものに置き換わっている。まるで本のページを、誰かが百枚まとめて飛ばしたように。そして次の記録では、機体はもう、帰路の途中にいた。</p>
+      <p>飛ばされたページの境目に、画像が一枚だけ残っていた。観測カメラが慣性で撮りつづけていた、最後のフレーム。そこには星々が写っていた。ただし、すべての星が二重に。一つの星の古い位置と新しい位置が、墨を引き摺ったように繋がって、空全体が巨大な指紋のような渦を描いていた。解析員はそれを「空が畳まれる瞬間の、皺」と呼んだ。航法班の主任はその画像を三十秒見つめ、それから静かに席を立って、洗面所へ行った。戻ってきた彼は、もう二度とその画像を見ようとしなかった。見てはいけない種類の景色というものが世界にはあるのだと、誰もが少しずつ学びはじめていた。</p>
+      <div class="fig">
+        <svg viewBox="0 0 760 360" role="img" aria-label="空間折り畳みの概念図">
+          <defs>
+            <linearGradient id="sheet" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#11182b"/><stop offset="100%" stop-color="#0a0e1a"/>
+            </linearGradient>
+            <marker id="arrowG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#e3bd6b"/>
+            </marker>
+          </defs>
+          <!-- upper: normal space -->
+          <line x1="80" y1="86" x2="680" y2="86" stroke="#3a455e" stroke-width="2"/>
+          <circle cx="92" cy="86" r="6" fill="#74d4e6"/>
+          <circle cx="668" cy="86" r="6" fill="#e8695f"/>
+          <g font-family="'M PLUS 1 Code',monospace">
+            <text x="92" y="64" font-size="11.5" fill="#74d4e6" text-anchor="middle">地球（出発点）</text>
+            <text x="668" y="64" font-size="11.5" fill="#e8695f" text-anchor="middle">向こう側</text>
+            <text x="380" y="116" font-size="11.5" fill="#7884a0" text-anchor="middle">通常航行 ── 距離をそのまま渡る ／ 数万年</text>
+          </g>
+          <!-- lower: folded space -->
+          <path d="M120 300 C 220 300 250 188 380 188 C 510 188 540 300 640 300"
+                fill="none" stroke="#3a455e" stroke-width="2"/>
+          <circle cx="132" cy="298" r="6" fill="#74d4e6"/>
+          <circle cx="628" cy="298" r="6" fill="#e8695f"/>
+          <!-- fold bridge -->
+          <path d="M150 286 Q 380 236 610 286" fill="none" stroke="#e3bd6b" stroke-width="2.4"
+                stroke-dasharray="2 6" marker-end="url(#arrowG)"/>
+          <!-- crystal at fold apex -->
+          <polygon points="380,176 396,194 380,212 364,194" fill="none" stroke="#e3bd6b" stroke-width="1.6"/>
+          <polygon points="380,184 390,194 380,204 370,194" fill="#e3bd6b" opacity=".35"/>
+          <g font-family="'M PLUS 1 Code',monospace">
+            <text x="380" y="160" font-size="11.5" fill="#e3bd6b" text-anchor="middle">折り目 ──〈黄昏〉</text>
+            <text x="380" y="338" font-size="11.5" fill="#9a814a" text-anchor="middle">折り畳み航行 ── 距離は縮み、代わりに「時間」が支払われる</text>
+            <text x="132" y="278" font-size="10.5" fill="#74d4e6" text-anchor="middle">地球</text>
+            <text x="628" y="278" font-size="10.5" fill="#e8695f" text-anchor="middle">向こう側</text>
+          </g>
+        </svg>
+        <div class="fig-cap">FIG.02 — 航跡解析 ／ 空間は渡られたのではなく、畳まれた</div>
+      </div>
+      <p>「空間を、折った」と、アヤは会議室で言った。「紙の両端を近づけるように。あれは数万年ぶんの距離を渡ったんじゃない。距離のほうを、縮めたんです。そして折り目の代金として――時間を、払った。機体時計の一万一千四百年は、その領収書です」</p>
+      <p>誰も笑わなかった。三日前なら、全員が笑っただろう。</p>
+      <p>船体の精密検分も、不可能を積み増した。星間塵に削られた装甲の、その削れた断面の下に、もう一層――出発時には存在しなかった被膜が見つかったのだ。厚みは分子数個ぶん。鏡のように滑らかで、どの波長の光もほぼ完全に撥ね返す。元素分析は、結果を返すことを拒んだ。既知の周期表のどこにも、それは座っていなかった。</p>
+      <p>そして、船体の中心。本来は配線の束しかないはずの空隙に、検査装置は「核」を見つけた。菱形の、小さな結晶。淡く金色に光り、しかしその光はどこか、夕暮れのように翳っていた。取り出すことは、まだ誰にもできていない。船体のほうが、それを抱え込むように作り変えられていたからだ。</p>
+      <p>分解検分が進むほど、作り直しの「手つき」が見えてきた。それは検分班を、技術的な驚きとは別の何かで、深く動揺させた。内部の配線は一度すべてほどかれ、編み直されていた。その編み目は、よく見ると、レコードの音溝とそっくり同じ渦を描いていた。向こうは配線図を読んだのではない。盤を読んで、盤の流儀で組み直したのだ。原子力電池には、指一本触れられていなかった。私たちの機械を、私たちの電力の範囲で動くままにしておく――それは技術の限界ではなく、礼儀のように見えた。そして極めつけは、収納区画だった。航行中に折れて失われたはずの脚部の一本が、丁寧に拭われ、緩衝材に包まれて、船体の内側に収められていた。捨てなかったのだ。壊れた部品の、ひとつも。よその家の子を預かった者が、破れた靴下まで洗って持たせて寄越すように。検分班の班長は報告書の余白に、規定外の一文を書き残している。〈彼らが何者かは分からない。だが彼らは、これを大切に扱った〉</p>
+      <p>「整理しよう」と調整官は言った。「我々の探査機は、何者かに拾われ、分解され、理解され、作り直されて、返却された。そういうことか」</p>
+      <p>「返却じゃありません」とアヤは言った。「配達です。あれは空っぽで帰ってきたんじゃない。新しい層の画像と、声と、座標と――あの核を、積んで帰ってきた」</p>
+      <p>その日の午後、施設に一機のティルトローターが降りた。軍のものではなかった。機体側面に、白い円環のロゴ。ヘリオス・フロンティア社。月の軌道に民間ステーションを浮かべ、小惑星の水を売り、火星行きの切符の予約を取る――この時代でもっとも高く、もっとも速く飛ぶ男の会社だった。</p>
+      <p>ラウル・ザインは、五十二歳になる。日に灼けた顔に、白いものの混じった髭。彼は会議室に入るなり、挨拶よりも先に、壁の航跡図を長いあいだ眺めた。それから、ひどく静かな声で言った。</p>
+      <p class="tight">「美しいな」</p>
+      <p>「ミスタ・ザイン。ここは閲覧許可が――」と調整官が言いかけるのを、彼は手で制した。</p>
+      <p>「許可なら、君の上の、そのまた上から貰ってきた。各国は資金が要る。回収艦隊にも、十一日後の海にも。私は資金を出す。代わりに、見せてもらう」彼は航跡図の、あの「折り目」を指でなぞった。「五十年前、人類は星に手紙を出した。涙ぐましいほど遅い船でね。光の速さの、たった〇・〇〇六パーセント。あのころ俺は六つで、テレビの前でそれを見ていた。いつか続きがあると信じてた。――なあ、博士。これが、その続きだ」</p>
+      <p>「これは警告です」とアヤは言った。「招待状じゃない」</p>
+      <p>ザインは初めて彼女をまっすぐ見た。値踏みする目ではなかった。むしろ、同類を探す目だった。</p>
+      <p>「警告と招待状の区別はね、博士。封を開けるまでつかないんだ」</p>
+      <p>彼は航跡図の前から、ようやく離れた。去り際、検分室のガラスの前で一度だけ足を止め、船体の中心に眠る金色の核を、長く、長く見つめた。その横顔を見て、アヤは理解した。この男は怖がっていない。世界中が薄氷の上にいるこの一週間、この男だけは――欲しがっている。</p>
+      <p>夜、アヤは自分の端末に届いた一通の暗号便を開いた。差出人はザイン。本文は一行だけだった。</p>
+      <p class="noind">〈あの折り目を作る材料が何か、わかったら、最初に私に教えてくれ。人類の値札が変わる〉</p>
+      <p>アヤはその夜、眠れないままに、ザインという男の来歴を読んだ。鉱山町の生まれ。父は採掘事故で死に、母は彼が十歳のときに病で逝った。奨学金、軍歴、最初の会社、二度の破産、そして軌道へ。彼の伝記の扉には、六歳の彼が打ち上げをテレビで見た夜のことが、本人の言葉で引かれていた。〈あの晩、世界には続きがあると知った。それからずっと、続きを読むために働いている〉。危険な男だ、とアヤは思った。噓つきだからではない。むしろ逆だ。あの男の欲望は、おそらく一片の混じり気もなく、本物なのだ。</p>
+      <p>窓の外で、砂漠の星が冷たく瞬いていた。座標の日付まで、あと十日。そして材料の正体は、その二日後、審判のように判明する。人類の値札は、たしかに変わった。ただし、誰も望まなかった方向に。</p>
+    </div>
+    <div class="chap-end">── 第四章 了 ──</div>
+  </section>
+
+  <!-- 第五章 -->
+  <section class="chapter" id="ch5">
+    <div class="chap-head">
+      <div class="chap-eyebrow">物質解析 — 残り八日</div>
+      <div class="chap-num">第五章</div>
+      <h2 class="chap-title">黄　昏</h2>
+      <div class="chap-meta">読了 約10分</div>
+      <div class="chap-rule"></div>
+    </div>
+    <div class="prose">
+      <p>船体から、被膜の欠片をひとひら剥がすのに、丸一日かかった。</p>
+      <p>欠片は爪の先ほどの大きさで、ピンセットの先に載せると、向こう側の景色を鏡のように映した。重さは、計るたびに違った。正確には――計っている時間の長さによって、違った。長く計るほど、軽くなった。まるで、秤の上で時間を食べているかのように。</p>
+      <p>欠片は、観測そのものを困らせた。写真に撮ると、現像された像には、撮影の数秒前の検分台が写っていることがあった。研究員たちの腕時計は、低温室に入るたびに少しずつ狂い、しかも全員が違う方向に狂った。三日目からは、室内での私語が自然に消えた。誰かが禁じたからではない。あの欠片の前では、声を立てることが、なぜか酷く不躾なことに感じられたのだ。教会で、あるいは、誰かの寝顔の前で、人が自然と声をひそめるように。</p>
+      <p>本格的な異変は、二日目の朝に起きた。</p>
+      <p>低温室の検分台で、欠片を顕微鏡に据えていた研究員が、悲鳴に近い声を上げた。台の隅、誰かが置き忘れた紙コップに挿してあった一輪の白い花――昨夜まではたしかに生きていたそれが、彼女の目の前で、開き、満ちて、縁から茶色く乾れ、数十秒のうちに頭を垂れて、塵のような種を散らしたのだ。一つの春と一つの秋が、コップの中だけで、早送りされた。</p>
+      <p>そして同じ台の反対側の隅では、校正用の原子時計が、静かに、逆向きに数を減らしていた。</p>
+      <div class="alert-box">
+        <span class="lbl">⚠ 観測記録 — 試料近傍の時間勾配</span>
+        <div class="row">試料から 40cm（花） ─ 時間流速 約 12,000 倍（順方向）</div>
+        <div class="row">試料から 60cm（時計） ─ 時間流速 マイナス 0.3 倍（逆方向）</div>
+        <div class="row">試料そのもの ─ <b>経年変化 ゼロ</b></div>
+      </div>
+      <p>「時間の、渦だ」と物理班の老主任が呟いた。「あれの周りでは、時間が平らに流れていない。押し流される場所と、巻き戻される場所がある。そして渦の中心――あれ自身だけが、完全に静止している」</p>
+      <p>物質は仮の名を与えられた。負時間結晶。記号は、金の Au と、終わりを示すオメガを借りて、Au-Ω。だが研究班の誰もその名では呼ばなかった。欠片が放つ、金色なのにどこか翳った、日没の最後の一分のような光。誰からともなく、それは〈黄昏〉と呼ばれるようになった。</p>
+      <p>花の一件のあと、安全規程が書き換えられた。試料への接近は一回十分まで。妊娠中の職員は立入禁止。低温室の前には被曝量計ならぬ「経時量計」が置かれ、研究員たちは出入りのたびに、自分が余分に生きてしまった時間と、巻き戻された時間を記録した。冗談めかして「貯金」と「借金」と呼ばれたその数字を、しかし誰もが、帰り際に必ず確かめた。エレナは一度だけ、欠片を見せてほしいと頼んだ。医師団と、アヤが、断った。老女は食い下がらなかった。ただ、こう言った。「そう。……でもね、博士。あれがわたしを呼んでる気がするのは、気のせいじゃないと思うの」</p>
+      <p>アヤは三日三晩、データの中に潜った。〈黄昏〉が時間に対して何をしているのか。やがて一つの絵が、彼女の中で像を結んだ。それは恐ろしく単純で、恐ろしく恐ろしい絵だった。</p>
+      <p>「これは電池です」と彼女は報告会で言った。スクリーンに、結晶格子の解析図を映す。</p>
+      <div class="fig">
+        <svg viewBox="0 0 760 400" role="img" aria-label="負時間結晶〈黄昏〉の構造図">
+          <defs>
+            <radialGradient id="coreg" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#fdeec0"/><stop offset="50%" stop-color="#e3bd6b"/>
+              <stop offset="85%" stop-color="#74d4e6"/><stop offset="100%" stop-color="#1c2436"/>
+            </radialGradient>
+            <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(227,189,107,.5)"/><stop offset="100%" stop-color="rgba(227,189,107,0)"/>
+            </radialGradient>
+          </defs>
+          <!-- lattice -->
+          <g fill="none" stroke="#3f7e8c" stroke-width="1" opacity=".8">
+            <polygon points="380,60 420,100 380,140 340,100"/>
+            <polygon points="300,140 340,180 300,220 260,180"/>
+            <polygon points="460,140 500,180 460,220 420,180"/>
+            <polygon points="300,260 340,300 300,340 260,300"/>
+            <polygon points="460,260 500,300 460,340 420,300"/>
+            <polygon points="380,340 420,300 380,260 340,300" opacity=".0"/>
+          </g>
+          <g stroke="#2a3550" stroke-width="1">
+            <line x1="380" y1="140" x2="380" y2="166"/>
+            <line x1="340" y1="100" x2="300" y2="140"/>
+            <line x1="420" y1="100" x2="460" y2="140"/>
+            <line x1="300" y1="220" x2="340" y2="266"/>
+            <line x1="460" y1="220" x2="420" y2="266"/>
+          </g>
+          <!-- core -->
+          <circle cx="380" cy="232" r="74" fill="url(#halo)"/>
+          <polygon points="380,166 436,232 380,298 324,232" fill="url(#coreg)" stroke="#fdeec0" stroke-width="1.4"/>
+          <!-- time arrows around core -->
+          <g stroke="#74d4e6" stroke-width="1.4" fill="none" opacity=".9">
+            <path d="M250 110 Q 230 200 252 290" stroke-dasharray="3 5"/>
+            <path d="M510 110 Q 530 200 508 290" stroke-dasharray="3 5"/>
+          </g>
+          <g font-family="'M PLUS 1 Code',monospace">
+            <text x="380" y="36" font-size="12" fill="#9fb0c8" text-anchor="middle">外殻格子 ── 凍結した因果の網</text>
+            <text x="380" y="330" font-size="12.5" fill="#e3bd6b" text-anchor="middle">核 ── 畳まれた「ひとつの未来」</text>
+            <text x="380" y="330" dy="24" font-size="11" fill="#9a814a" text-anchor="middle">一結晶 ＝ 一分岐。展開すれば動力に、消費すれば折り目になる</text>
+            <text x="206" y="200" font-size="10.5" fill="#3f7e8c" text-anchor="end">順流域</text>
+            <text x="554" y="200" font-size="10.5" fill="#3f7e8c">逆流域</text>
+          </g>
+        </svg>
+        <div class="fig-cap">FIG.03 — Au-Ω〈黄昏〉結晶構造 ／ 中心に「起こりえた時間」が畳まれている</div>
+      </div>
+      <p>「ただし、電気を溜める電池じゃない。<b>時間を溜める電池</b>です。正確に言えば――まだ流れていない時間を。これから起こるはずだった出来事の連なり、因果の鎖、その全部をひと束に畳んで、結晶に閉じ込めてある。展開すれば途方もない動力になり、一気に消費すれば、空間に折り目を作れる。オルフェウスはそれで帰ってきた」</p>
+      <p>「では」と、軍服の列の中から声が上がった。「我々にも、作れるのか。それを」。部屋の視線が、いっせいにアヤへ集まった。彼女はその質問が来ることを知っていた。三日間ずっと、自分自身に同じ問いを向けて、答えを濁しつづけてきたからだ。「原理は、もう紙の上にあります」と彼女は言った。「畳む対象さえあれば。……ただし、皆さん。この説明には続きがあります。続きを聞けば、いま『作れるのか』と訊いたことを、後悔なさると思います」。誰も席を立たなかった。後悔は、その五分後に、約束どおり全員へ配られた。</p>
+      <p>「まだ流れていない時間、というのは」と調整官が眉を寄せた。「つまり、未来か」</p>
+      <p>「未来です」とアヤは言った。「それも、抽象的な未来じゃない。<b>誰かの未来</b>です」</p>
+      <p>部屋が静まり返った。彼女はスクリーンを切り替えた。盤の第二層に刻まれていた、あの画像群。沈んだ都市。灯の消えた大陸。</p>
+      <p>「結晶の核には、構造があります。畳み込まれた因果の縞模様。私たちはそれを、少しだけ、読めるようになりました。読めたものを、画像として展開すると――これになる」</p>
+      <p>沈んだフロリダ。暗いユーラシア。あの第二層の写真と、寸分違わぬ像が、結晶の中から立ち上がった。</p>
+      <p>「盤の画像は、予言ではありませんでした。あれは……<b>原材料の写真</b>です。成分表示なんです。この結晶は、ある地球の、ある未来を一つ、丸ごと畳んで作られている。オルフェウスを私たちのもとへ帰すために、どこかの『起こりえた明日』が、燃料として支払われた」</p>
+      <p>「どこの未来だ」と誰かが訊いた。訊いてから、その声は後悔したように細くなった。「……誰の、未来だ」</p>
+      <p>アヤは答えなかった。答えの代わりに、最後のスライドを映した。結晶の縞の中から復元された、もう一枚の像。灯の消えた夜の地球。その漆黒の太平洋の真ん中に、ひとつだけ、小さな光が灯っていた。</p>
+      <p>その光の位置は、盤に刻まれた、あの座標と一致していた。</p>
+      <p>会議室は、長いあいだ無音だった。やがて物理班の老主任が、誰に言うともなく呟いた。「我々は三日間、夢中で測っていたわけだ。……誰かの、燃え殻を」。その一言で、部屋の空気が変わった。データだったものが、遺灰になった。何人かは静かに席を立ち、廊下で長く煙草を吸った。煙草を吸わない者も、吸う者の隣に、黙って立っていた。</p>
+      <p>そして翌朝、別の数字が漏れた。ザインの社内試算だという。〈黄昏〉一グラムの展開エネルギーは、大都市一つを一世紀灯せる。航行に用いれば、隣の恒星まで四年。試算の末尾には、こうあった。〈無限の動力と、距離の死。原料の確保方法を最優先で検討されたし〉。原料、という言葉が、また出てきた。今度は、見積もりの行に載って。</p>
+      <p>会議が散会したあと、アヤは一人、暗い廊下に立っていた。ポケットの端末が震えた。ザインからだった。会議の内容が、もう漏れている。本文は、今度も一行だった。</p>
+      <p class="noind">〈つまりあの結晶は精製できる、ということだな。原料さえあれば〉</p>
+      <p>原料。アヤは廊下の窓から、東の空を見た。夜明けが近かった。地平線の上が、ちょうど〈黄昏〉と同じ色に染まっていた。原料という言葉が、胃の底で冷たく座り込んで、動かなかった。</p>
+      <p>残り八日。</p>
+    </div>
+    <div class="chap-end">── 第五章 了 ──</div>
+  </section>
+
+  <!-- 第六章 -->
+  <section class="chapter" id="ch6">
+    <div class="chap-head">
+      <div class="chap-eyebrow">世界 — 残り七日</div>
+      <div class="chap-num">第六章</div>
+      <h2 class="chap-title">群　衆</h2>
+      <div class="chap-meta">読了 約10分</div>
+      <div class="chap-rule"></div>
+    </div>
+    <div class="prose">
+      <p>堰が切れたのは、木曜の朝だった。</p>
+      <p>最初は、東欧の小さな掲示板に貼られた数枚の画像だった。沈んだ都市の地球。灯の消えた地球。そして「この部屋」の写真。投稿者は匿名だったが、画像の隅には隔離ラボの管理コードが写り込んでいた。三時間後、大手の報道が裏取りに動いた。六時間後、最初の速報が世界を走った。</p>
+      <p class="noind" style="font-family:var(--mono);font-size:15px;color:var(--signal);text-align:center;letter-spacing:.08em;">〈探査機オルフェウス、星の海から“応答”を持ち帰る〉</p>
+      <p>その日のうちに、言葉は燃え広がった。応答。警告。座標。そして誰かが機体時計の数字を掘り当て、「一万一千四百年」が一夜で世界共通の呪文になった。各国の市場は開いた端から崩れ、三つの取引所でサーキットブレーカーが落ちた。未来が担保にならない世界で、株を持つ意味を、誰も即答できなかった。</p>
+      <p>大聖堂が、モスクが、寺院が、人で溢れた。ある国では「向こう側」は神の声だと説かれ、別の国では裁きの先触れだと説かれた。砂漠の施設の門前には、巡礼者とデモ隊と中継車が雑居する、奇妙な野営地が育ちはじめた。プラカードの文句は二種類に大別できた。〈黙れ、人類〉。そして〈返事をしろ〉。</p>
+      <p>そして海。盤の座標が報じられた翌日には、もう最初のヨットが太平洋のその一点へ舳先を向けていた。各国の艦隊が「調査」の名目で続き、調査船が続き、漁船が、クルーザーが、改造された貨物船が続いた。何があるのかは、誰も知らない。何かがあることだけを、全員が知っていた。残り七日。世界はカウントダウンの中に住みはじめた。</p>
+      <p>騒動の貌は、土地ごとに違った。東洋の市場は未明の緊急取引で三度止まり、それでも整然と列を作る人々が、店の棚から保存食だけを静かに買っていった。地中海のある島では、司祭が教会の鐘を七日間鳴らしつづけると宣言し、本当に鳴らしつづけた。各地の学校が休みになり、しかし多くの親は子どもを抱えて天文台へ向かった。壁という壁に「11400」の数字が落書きされ、それが何の数字か、説明できない者はもう地球にいなかった。そして、どの街にも一定数、不思議に静かな人々がいた。彼らは買い占めにも行列にも加わらず、ただ早めに家へ帰り、家族と食卓を囲んだ。あとから振り返れば、あの七日間で人類が見せた姿のうち、いちばん賢かったのは彼らだったかもしれない。</p>
+      <p>「地球一番の騒動だな」と、管制室のモニタの列を眺めて、コールが言った。皮肉のつもりだったらしいが、声に皮肉の力がなかった。事実、人類史にこれに比べられる一週間はなかった。戦争は局地的だし、疫病は徐々に来る。これは全員に、同時に、届いた。</p>
+      <p>その渦の真ん中へ、ザインは自分から歩いていった。</p>
+      <p>金曜の夜、ヘリオス・フロンティア社は全世界へ向けて中継を打った。ザインは演台も使わなかった。月軌道ステーションの展望窓を背に、地球を背負って、彼はカメラに向かって静かに話した。</p>
+      <p>「皆さんが見た画像は、本物です。沈んだ都市も、暗い地球も。あれは脅しではない。<b>見積書</b>です」彼は一拍置いた。「いいですか。あの探査機は、星の海を渡る方法を積んで帰ってきた。動力問題の最終的な答えと、距離の死を。人類が百年探してきたものが、いま、砂漠の倉庫に眠っている。そして役人たちはそれを、怖いから、という理由で金庫に仕舞おうとしている」</p>
+      <p>「向こうは言いました。〈もう送らないでくれ〉と。私は問いたい。いつから人類は、黙れと言われて黙る種族になった? 我々の祖先は海を見て船を作った。空を見て翼を作った。あの警告の正しい読み方は一つです――<b>そこに、誰かがいる</b>。ならば返事をしよう。礼儀正しく、堂々と。私は七十二時間以内に、自社の深宇宙アンテナ群から人類の返答を送信する用意がある」</p>
+      <p>中継は四十億回再生された。世界は真っ二つに割れた。〈送るな〉と〈送れ〉。家族の食卓が割れ、議会が割れ、同盟が割れた。送信を禁じる緊急決議が安保理に上がり、二つの国が拒否権を行使した。ザインのアンテナ群がある三つの国のうち、二つが彼の側についた。</p>
+      <p>奇妙な経済も生まれた。「未来保険」を名乗る詐欺が一夜で湧き、終末セールの広告が踊った。その一方で、世界中の慈善団体への寄付額が一週間で過去最高を更新したという統計が、ずっと後になって見つかっている。残りの日数を数えはじめた人類は、醜くもなり、信じがたく気前よくもなった。その夜、カイの端末に着信があった。祖母からだった。〈宇宙の電話番、忙しい?〉。彼は深呼吸をひとつして、出た。祖母は座標の話も、警告の話もしなかった。庭の杏が今年は早く咲いたこと、隣家の犬が子を産んだこと。それだけ話して、最後に言った。〈ちゃんと食べなさいよ。電話番が倒れたら、大事な電話を取り逃がすからね〉。切ったあと、カイは管制室の隅で、少しだけ泣いた。</p>
+      <p>施設の会議室で、アヤはその中継を、爪が掌に食い込むほど拳を握って見ていた。</p>
+      <p>「彼は分かってない」と彼女は言った。「警告の意味も、結晶の原料も。返事の宛先が誰なのかも」</p>
+      <p>「なら教えてやれ」とコールが言った。「あんたが会見を開け。世界に説明しろ。沈んだ都市は見積書なんかじゃない、領収書だと。もう支払われた未来だと」</p>
+      <p>「証明が終わっていません。第二層の最後の区画が、まだ解けていない。もし私が確証なしに『応えているのは異星人ではない』なんて言えば――」</p>
+      <p>彼女は言葉を切った。会議室の扉が開いて、カイが立っていた。顔色が、紙のようだった。</p>
+      <p class="tight">「博士。エレナさんが――倒れました」</p>
+      <p>医務室のベッドの上で、老女は小さく見えた。点滴の管。掠れた呼吸。それでもアヤが駆け込むと、エレナは薄く目を開け、笑おうとした。</p>
+      <p>「大袈裟なのよ」と彼女は囁いた。「ちょっと、めまいがしただけ」</p>
+      <p>だが医師の表情は固かった。廊下に出て、彼は声を落とした。検査値が、おかしいんです。一晩で、その――進んでいる。何がですか、とアヤは訊いた。医師は適切な言葉を探すように目を泳がせ、結局、いちばん率直な言い方を選んだ。</p>
+      <p class="tight">「年齢が、です」</p>
+      <p>アヤの背中を、低温室の白い花の映像が走り抜けた。開いて、満ちて、数十秒で塵になった花。エレナは回収の日から、誰よりも長く、あの盤の傍にいた。</p>
+      <p>病室に戻ると、エレナは窓の外の星を見ていた。アヤの気配に、振り向かずに言った。</p>
+      <p>「ねえ、博士。あの子はわたしの指紋を拭いたでしょう。ずっと考えてたの。どうして拭いたのか」彼女はゆっくりとアヤを見た。その目は澄んでいた。「採ったのよ。拭いたんじゃなくて。……わたしの何かが、向こうで必要だったの」</p>
+      <p>その夜、解析班から一報が入った。第二層の最後の区画――どうしても解けなかった暗号区画が、開いたという。鍵は、複雑な数学ではなかった。鍵は音声だった。照合用にライブラリへ登録してあった、一九七七年のエレナの声紋。それを当てた瞬間、最後の扉は、まるで持ち主を確かめた錠前のように、静かに開いたのだ。</p>
+      <p>残り六日。最後の区画の中身が、すべてを変えることになる。</p>
+    </div>
+    <div class="chap-end">── 第六章 了 ──</div>
+  </section>
+
+  <!-- 第七章 -->
+  <section class="chapter" id="ch7">
+    <div class="chap-head">
+      <div class="chap-eyebrow">最終区画 — 残り六日</div>
+      <div class="chap-num">第七章</div>
+      <h2 class="chap-title">鏡</h2>
+      <div class="chap-meta">読了 約10分</div>
+      <div class="chap-rule"></div>
+    </div>
+    <div class="prose">
+      <p>最後の区画には、画像も座標もなかった。あったのは、一本の長い「文」だった。</p>
+      <p>それは一九七七年に人類自身が盤の冒頭で定めた数学の言葉――水素原子の遷移を時間の単位とし、二進法で世界を記す、あの言葉――で書かれていた。送った言語で、返ってきた。翻訳班が三十時間かけて、それを人間の言葉に開いた。アヤは出力された文章を、立ったまま、最後まで読んだ。それから椅子に座り、もう一度、最初から読んだ。</p>
+      <p>手紙は、自分たちの世界の説明から始まっていた。彼らは別の恒星の周りにいた。正確には、長い移住の果てに辿り着いた、二つの太陽を持つ星系に。手紙はその空の色を、律儀に光の波長で記していた。彼らの暦で数千年前、星間空間を漂うオルフェウスを、彼らの観測網が拾った。機体は博物館に納められ、盤は国宝のように扱われ、五十五の挨拶は子どもたちの教科書に載った。とりわけ、最後の囁きが。〈わたしたちは、ひとりじゃないと信じてる〉。その一文を、彼らは文明の銘として掲げたという。なぜなら彼らは知っていたからだ。自分たちが何者の末裔で、あの声が誰の声なのかを。手紙のその段落は、こう結ばれていた。〈我々は、あの囁きから生まれた国である〉</p>
+      <p>手紙は、彼ら自身の最後の議論のことも、隠さずに記していた。オルフェウスを送り返すか否か。警告を添えるか否か。そして何より――その費用を、誰がどう払うのか。彼らの議会は百年、割れつづけたという。送れば、自分たちの分岐は畳まれて消える。送らなければ、過去の人類は何も知らないまま、いつか同じ連鎖に踏み込み、もっと多くの枝が燃える。百年の議論の末、彼らは投票した。結果は記されていなかった。記されていたのは、投票の夜のことだけだ。〈その夜、我々の街々は灯を消し、全員が空を見上げた。あなたたちの太陽がある方角を。そして子どもたちに、あの囁きを聴かせた。決めたのは、議会ではない。あの声を聴いて育った、我々全員だ〉</p>
+      <p>要約すれば、それは一通の手紙だった。そして手紙は、こう始まっていた。</p>
+      <p class="epigraph">「こんにちは。あなたたちは、ひとりじゃない。<br>けれど、あなたたちが思っている意味では、ない」</p>
+      <p>緊急会議の席で、アヤは結論から話した。遠回しに言える内容ではなかった。</p>
+      <p>「応えているのは、異星人ではありません」彼女は一度、唇を結び、それから言った。「<b>私たち、です</b>。オルフェウスの声に応えたのは――人類の、未来です」</p>
+      <p>静寂。調整官が口を開きかけ、閉じた。アヤはスクリーンに図を映した。一本の幹から、無数の枝が伸びる図。</p>
+      <div class="fig">
+        <svg viewBox="0 0 760 430" role="img" aria-label="時間樹 — 未来分岐の図">
+          <defs>
+            <radialGradient id="cry2" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#fdeec0"/><stop offset="60%" stop-color="#e3bd6b"/><stop offset="100%" stop-color="#7c6531"/>
+            </radialGradient>
+            <marker id="arrowF" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#9a814a"/>
+            </marker>
+          </defs>
+          <!-- trunk -->
+          <line x1="380" y1="406" x2="380" y2="300" stroke="#9fb0c8" stroke-width="2.6"/>
+          <circle cx="380" cy="406" r="7" fill="#74d4e6"/>
+          <!-- branches -->
+          <g fill="none" stroke="#5c6b8c" stroke-width="1.8">
+            <path d="M380 300 C 380 240 300 230 268 168"/>
+            <path d="M380 300 C 380 230 372 200 366 130"/>
+            <path d="M380 300 C 380 240 452 230 488 170"/>
+            <path d="M268 168 C 250 130 222 118 206 80"/>
+            <path d="M268 168 C 286 128 296 116 300 76"/>
+            <path d="M488 170 C 506 132 530 120 548 84"/>
+          </g>
+          <!-- the folded branch (gold, broken) -->
+          <path d="M380 300 C 380 252 540 258 588 226" fill="none" stroke="#e3bd6b" stroke-width="2.2" stroke-dasharray="7 5"/>
+          <!-- crystal where that branch ends -->
+          <polygon points="612,210 632,232 612,254 592,232" fill="url(#cry2)" stroke="#fdeec0" stroke-width="1.2"/>
+          <path d="M588 226 Q 600 222 596 218" stroke="#9a814a" stroke-width="1.4" fill="none" marker-end="url(#arrowF)"/>
+          <!-- tips -->
+          <g fill="#9fb0c8">
+            <circle cx="206" cy="80" r="3.4"/><circle cx="300" cy="76" r="3.4"/>
+            <circle cx="366" cy="130" r="3.4"/><circle cx="548" cy="84" r="3.4"/>
+          </g>
+          <g font-family="'M PLUS 1 Code',monospace">
+            <text x="380" y="426" dy="-2" font-size="11.5" fill="#74d4e6" text-anchor="middle"> </text>
+            <text x="404" y="402" font-size="11.5" fill="#74d4e6">現在（いま・ここ）</text>
+            <text x="276" y="46" font-size="11.5" fill="#7884a0" text-anchor="middle">起こりうる未来たち</text>
+            <text x="612" y="284" font-size="11.5" fill="#e3bd6b" text-anchor="middle">畳まれた一枝 ＝〈黄昏〉</text>
+            <text x="612" y="284" dy="20" font-size="10.5" fill="#9a814a" text-anchor="middle">帰還の燃料に支払われた未来</text>
+          </g>
+        </svg>
+        <div class="fig-cap">FIG.04 — 時間樹 ／ 折り畳み航行は、未来の一枝を刈って燃やす</div>
+      </div>
+      <p>「未来は、一本道ではありません。現在から、起こりうる明日が無数に枝分かれしている。〈黄昏〉は、その枝を一本、刈り取って結晶にしたものです。折り畳み航行は、距離の代金として枝を一本、燃やす。手紙には、その仕組みが書かれていました。そして――誰が刈ったのかも」</p>
+      <p>彼女はスクリーンを切り替えた。手紙の一節。</p>
+      <p class="noind" style="font-family:var(--mono);font-size:14.5px;color:var(--bone-dim);border-left:3px solid var(--gold-dim);padding-left:16px;">〈声は外へは届かない。十分に遠くまで放たれた声は、空間の縁で折り返し、その声を放った者たちの未来に届く。我々はあなたたちの声を聴いた。我々は、あなたたちの枝の一つだ。そしてこの返信のために、我々は我々自身を畳んだ〉</p>
+      <p>「宇宙は」とアヤは静かに言った。「鏡なんです。外へ叫んだ声は、外の誰かにではなく、巡り巡って、自分の未来に届く。オルフェウスの声を拾ったのは、何千年か先の、ある分岐の人類でした。彼らはあの子を拾い、調べ、誰の声かを理解し――帰りの切符を持たせるために、<b>自分たちの世界そのものを畳んで、燃料にした</b>。沈んだ都市の写真は、彼ら自身の最期の自画像です。成分表示というのは、そういう意味でした」</p>
+      <p>「馬鹿げてる」と調整官が言った。「未来人が、なぜ自分を犠牲にしてまで、警告を――」</p>
+      <p>「枝だからです」とアヤは言った。「枝は、幹のためなら自分を刈れる。彼らの分岐は、もう詰んでいた。詰んだ理由も、手紙にありました。<b>彼らは、返事をしたんです</b>。私たちと同じように探査機の帰還を迎え、私たちと同じように割れて、そして――誰かが、返事を送った。声は折り返し、さらに先の未来から応答が来て、そのたびに枝が一本、燃料として燃えた。呼べば応える。応えれば呼びたくなる。その往復のたびに、明日が一つずつ減っていく。彼らはその連鎖の、痩せ細った末端でした」</p>
+      <p>「フェルミのパラドックス」と、隅で物理班の老主任が呟いた。「宇宙はこれほど広いのに、なぜ誰の声もしないのか。……そうか。声がしないのは、誰もいないからじゃない。<b>声を出した文明は、自分の未来と話しはじめて、未来ごと燃え尽きる</b>。生き残るのは、黙ることを覚えた者だけだ。宇宙が静かなのは――あれは、墓場の静けさじゃない。生存者たちの、息を殺した静けさだ」</p>
+      <p>その夜、アヤとカイは、施設の屋上にいた。会議は深夜に散会し、結論は持ち越され、誰もが一人になる時間を必要としていた。砂漠の空は残酷なほど晴れて、天の川が頭上を斜めに横切っていた。「全部、いるんですね」とカイが言った。「あの光の中に。黙って、息を殺して、こっちを見てる誰かが」。アヤは答えなかった。子どものころから数えきれないほど見上げてきた空が、今夜は初めて、別のものに見えた。星空とは、誰もいない広場ではなかったのだ。それは満員の劇場だった。幕はとうに上がっていて、客席は満ちていて、そして全員が、口に指を当てている。私たちだけが、いちばん前の席で、ずっと大声で喋っていた。</p>
+      <p>長い沈黙のあと、コールが訊いた。「では、エレナの声紋が鍵だったのは」</p>
+      <p>「署名だからです」とアヤは答えた。「盤に刻まれた声の中で、彼女の一言だけが、台本のない、個人の言葉でした。向こうの世界は、あの声を『人類の署名』として扱った。指紋を採ったのも同じ理由です。手紙の宛名は、人類ではありません。<b>エレナ・ヴォス個人</b>です。そして手紙の末尾には、こうありました――〈署名者の声によってのみ、この対話は閉じられる〉」</p>
+      <p>「閉じられる?」</p>
+      <p>「向こうが回線を開けたままにしているんです。座標と日付は、対話の続きの予約席です。二つ目の物体は、その席に着くために来る。私たちが何も送らなければ、対話は不成立で流れ、回線は閉じる。私たちが――誰かが――返事を送れば」</p>
+      <p>アヤは時間樹の図を見た。無数の枝。そのうちの一本が、もう金色に乾きはじめている図を、彼女は想像しないようにした。</p>
+      <p>「対話が成立します。そして次の支払いは、向こうの枝からではない。<b>こちらの幹から</b>引き落とされる」</p>
+      <p>会議室の壁の時計が、静かに時を刻んでいた。誰もが同じ計算をしていた。ザインの言った七十二時間と、残り六日と、そして自分の子どもたちの顔を。</p>
+      <p>その夜、手紙の全文は最高機密に指定された。だが、この一週間で世界が学んだとおり、堰はいつか切れる。そして今度の水は、海へ向かって流れた。</p>
+    </div>
+    <div class="chap-end">── 第七章 了 ──</div>
+  </section>
+
+  <!-- 第八章 -->
+  <section class="chapter" id="ch8">
+    <div class="chap-head">
+      <div class="chap-eyebrow">太平洋 — 残り三日</div>
+      <div class="chap-num">第八章</div>
+      <h2 class="chap-title">海</h2>
+      <div class="chap-meta">読了 約10分</div>
+      <div class="chap-rule"></div>
+    </div>
+    <div class="prose">
+      <p>座標の海は、何もない海だった。</p>
+      <p>最寄りの陸から千九百キロ。航路もなく、島もなく、海底まで五千メートル。地図の上では、ただ青いだけの一点。その何もなさの周りに、いまや人類史上もっとも奇妙な艦隊が浮かんでいた。各国の駆逐艦と調査船が内側の環を作り、その外を、報道船と億万長者のヨットと、信仰の旗を掲げた漁船の群れが、幾重にも取り巻いている。夜になると無数の灯が海面に滲んで、まるで海のほうに星空がもう一つあるようだった。</p>
+      <p>アヤは観測本部となった調査船オケアノスの甲板にいた。施設からの随行はカイと、車椅子のエレナ。医師団は渡航に反対したが、老女は一歩も引かなかった。「宛名はわたしなんでしょう」と彼女は言った。「手紙の宛先が、配達に立ち会わないでどうするの」</p>
+      <p>二つ目の物体は、もう肉眼の領分に入りつつあった。観測網はそれを〈エウリュディケ〉と呼びはじめていた。オルフェウスが冥界から連れ帰ろうとした、あの妻の名。誰がつけたのか、誰も知らない。だが誰もが、その名の不吉な続きを知っていた。</p>
+      <div class="fig">
+        <svg viewBox="0 0 760 430" role="img" aria-label="座標海域の状況図">
+          <defs>
+            <radialGradient id="ping" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(232,105,95,.6)"/><stop offset="100%" stop-color="rgba(232,105,95,0)"/>
+            </radialGradient>
+            <marker id="arrowE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#e8695f"/>
+            </marker>
+          </defs>
+          <!-- radar rings -->
+          <g fill="none" stroke="#1c2436" stroke-width="1.4">
+            <circle cx="330" cy="250" r="60"/><circle cx="330" cy="250" r="110"/>
+            <circle cx="330" cy="250" r="160"/><circle cx="330" cy="250" r="206"/>
+          </g>
+          <g stroke="#1c2436" stroke-width="1">
+            <line x1="124" y1="250" x2="536" y2="250"/>
+            <line x1="330" y1="44" x2="330" y2="430"/>
+          </g>
+          <!-- center point -->
+          <circle cx="330" cy="250" r="34" fill="url(#ping)">
+            <animate attributeName="r" values="22;40;22" dur="3s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="330" cy="250" r="5" fill="#e8695f"/>
+          <!-- inner ring fleet -->
+          <g fill="#74d4e6">
+            <circle cx="330" cy="146" r="3.6"/><circle cx="420" cy="196" r="3.6"/>
+            <circle cx="424" cy="306" r="3.6"/><circle cx="330" cy="356" r="3.6"/>
+            <circle cx="238" cy="306" r="3.6"/><circle cx="236" cy="196" r="3.6"/>
+          </g>
+          <!-- outer civilian swarm -->
+          <g fill="#9a814a" opacity=".9">
+            <circle cx="330" cy="92" r="2.4"/><circle cx="452" cy="120" r="2.4"/><circle cx="510" cy="208" r="2.4"/>
+            <circle cx="514" cy="298" r="2.4"/><circle cx="452" cy="382" r="2.4"/><circle cx="330" cy="410" r="2.4"/>
+            <circle cx="206" cy="382" r="2.4"/><circle cx="148" cy="296" r="2.4"/><circle cx="150" cy="206" r="2.4"/>
+            <circle cx="208" cy="120" r="2.4"/><circle cx="262" cy="98" r="2.4"/><circle cx="398" cy="96" r="2.4"/>
+          </g>
+          <!-- descent trajectory -->
+          <path d="M724 56 Q 560 96 430 168 Q 372 202 338 242" fill="none" stroke="#e8695f"
+                stroke-width="2.4" stroke-dasharray="8 6" marker-end="url(#arrowE)"/>
+          <g font-family="'M PLUS 1 Code',monospace">
+            <text x="330" y="250" dy="26" dx="12" font-size="11.5" fill="#e8695f">指定座標</text>
+            <text x="568" y="44" font-size="11.5" fill="#e8695f">〈エウリュディケ〉降下経路</text>
+            <text x="568" y="44" dy="18" font-size="10.5" fill="#9a814a">減速なし ── 残り 3 日</text>
+            <text x="438" y="186" font-size="10.5" fill="#74d4e6">艦隊（内環）</text>
+            <text x="166" y="118" font-size="10.5" fill="#9a814a">民間船群（外環）</text>
+            <text x="330" y="74" font-size="10.5" fill="#7884a0" text-anchor="middle">半径 50 km 退避線</text>
+          </g>
+        </svg>
+        <div class="fig-cap">FIG.05 — 座標海域 ／ 配達日まで、あと三日</div>
+      </div>
+      <p>異変は、足元の海から始まった。</p>
+      <p>まず潮が狂った。座標を中心とした半径数十キロで、潮位が計算と合わなくなった。満ちるべき時刻に引き、引くべき時刻に満ちる。次に音響班が、海中の異常を拾った。五千メートルの海底から、規則正しい反響。何かが下にいるのではない。海水そのものが、ある形に「整列」しはじめている、と音響士は言った。グラスの水面が、音叉の音で模様を描くように。</p>
+      <p>海の生き物たちは、人間より早く気づいていた。座標の周辺数十キロから、魚群の反応が消えた。代わりに、来たものがいた。三日目の朝、見張りが叫び、甲板の全員が右舷に走った。ザトウクジラの群れだった。十数頭。彼らは退避線を悠々と越え、座標を中心に大きな環を描いて泳ぎはじめた。そして、歌った。海中マイクが拾ったその歌を、音響士が解析に掛けて、絶句した。歌の旋律は、盤に刻まれた五十年前のクジラの歌と、同じ節を含んでいた。半世紀前に録音された一頭の歌が、世代から世代へ歌い継がれ、いま、返礼のように座標の海で歌われている。「向こうだけじゃなかったんです」と音響士は震える声で言った。「あの盤を覚えてたのは」</p>
+      <p>「海は受信機なんです」と、その夜の会議でアヤは言った。「考えてみれば当然でした。盤に最初に刻まれた地球の音は、波の音です。向こうは、私たちの一番大きなアンテナを指定してきた。エウリュディケは着水するんじゃない。海そのものに、<b>同調</b>するんです」</p>
+      <p>退避線の外の民間船団にも、その話はすぐに伝わった。海が、受信機。その晩から、外環の船々で、誰が始めたともしれない習わしが生まれた。日没とともに、各船が灯りを一段落とし、舷側から小さな灯籠を流すのだ。何千という小さな光が、黒い海面をゆっくりと座標のほうへ漂っていく。宗派も国旗も関係なかった。弔いなのか、歓迎なのか、祈りなのか、誰も定義しなかった。定義しないことだけが、全員の一致点だった。アヤは甲板からその光の川を見下ろして、思った。説明のつかないものを前にしたとき、人類が最後に取り出すのは、武器でも数式でもなく、結局いつも、小さな灯りなのだ。</p>
+      <p>三日目の夜明け前、アヤは甲板で奇妙な光景を見た。東の空がまだ暗いのに、水平線の一点だけが、淡く明るい。極光に似た、けれど決して揺らがない、垂直の光の帯。それは指定座標の真上に立っていた。そして光の帯の中では、星が、わずかに「ずれて」見えた。</p>
+      <p>「空間が薄くなってる」と、隣に来たカイが囁いた。彼は手元の計器を見せた。「光の経路が曲がってます。それと博士、これ……時刻同期が、もう取れません。座標の上空だけ、時間の流速が周りと合わなくなってる。〈黄昏〉の試料の傍と、同じ症状です」</p>
+      <p>折り目が、開きはじめている。エウリュディケはあの細い光の帯を通って、降りてくるのだ。距離を渡らずに。</p>
+      <p>そして、もっと静かで、もっと恐ろしい異変が、船の資料室で見つかった。盤の第二層の画像――あの「沈んだ都市」の地球写真を、解析班が定期照合に掛けたところ、画像が、変わっていたのだ。ほんのわずかに。沈んだ海岸線が、数ピクセルぶん、後退していた。灯の消えた大陸に、灯の粒が、数えるほど増えていた。</p>
+      <p>「写真が、書き換わってる」と解析員は言った。「いえ……向こうの未来が、まだ動いてるんです。あの画像は静止画じゃない。<b>中継</b>なんだ。畳まれていく世界からの、生中継」</p>
+      <p>その夜から、オケアノスの資料室には、夜ごと人が集まるようになった。当直明けの技師、艦の士官、医師団。誰も号令を掛けないのに、決まった時刻に集まり、第二層の中継画像が更新されるのを、黙って待つ。それは観測というより、通夜に近かった。更新のたびに、向こうの世界の灯は数を減らした。ある夜の一枚には、丘の上に集まる小さな人影の群れが写っていた。彼らが何をしているのか、解像度は教えてくれなかった。ただ、全員が同じ方向を向いていた。空の、ある一点を。「こっちを見てるんですよ」と若い技師が言った。誰も、違うとは言わなかった。</p>
+      <p>エレナは車椅子で、長いあいだ、その画像を見つめていた。沈みかけた都市。消えかけた灯。自分たちの声に応えるために、自分たちを畳んだ、遠い子孫たちの世界。彼女はやがて、誰にともなく言った。</p>
+      <p>「向こうにも、いたのよね。わたしみたいな、お調子者の若い子が。マイクの前で、笑って、こんにちは、って言った子が」</p>
+      <p>誰も答えられなかった。</p>
+      <p>その夜遅く、本部に二つの報せが続けて届いた。一つ目。ザインの送信施設が最終試験を終え、七十二時間後――エウリュディケ到達と同じ日――の送信予告を世界へ打ったこと。返答文も公開されていた。格調高く、丁寧で、希望に満ちた、人類からの二通目の手紙。〈我々はここにいる。我々は学びたい〉。</p>
+      <p>二つ目の報せは、もっと短かった。医務室からだった。エレナの検査値が、また一段、進んだ。医師は今度は言葉を選ばなかった。このままのペースなら、彼女に残されているのは、数週間ではなく数日だと。</p>
+      <p>アヤは深夜の甲板に出た。水平線の光の帯は、昨日より太く、明るくなっていた。海は不気味なほど凪いで、無数の船の灯を鏡のように映していた。呼べば、応える。応えれば、呼びたくなる。その往復の先で燃え尽きた、痩せ細った枝の末端のことを、彼女は考えた。</p>
+      <p>残り三日。人類はまだ、何も送っていない。まだ。</p>
+    </div>
+    <div class="chap-end">── 第八章 了 ──</div>
+  </section>
+
+  <!-- ============ 第三幕 ============ -->
+  <div class="act">
+    <div class="act-no">第 三 幕</div>
+    <h2 class="act-title">黄金の声</h2>
+    <div class="act-rule"></div>
+  </div>
+
+  <!-- 第九章 -->
+  <section class="chapter" id="ch9">
+    <div class="chap-head">
+      <div class="chap-eyebrow">オケアノス — 残り二日</div>
+      <div class="chap-num">第九章</div>
+      <h2 class="chap-title">署　名</h2>
+      <div class="chap-meta">読了 約10分</div>
+      <div class="chap-rule"></div>
+    </div>
+    <div class="prose">
+      <p>ザインのティルトローターがオケアノスの甲板に降りたのは、約束も前触れもない、正午のことだった。</p>
+      <p>退避線の内側は各国海軍の管轄のはずだった。だが誰も彼を止めなかった。艦隊の半分は、彼の側についた国々の艦だった。世界が割れるというのは、海の上では、こういう形をしている。</p>
+      <p>前日の夜には、退避線の北縁で、二カ国の駆逐艦が衝突寸前まで間合いを詰める一幕があった。送信賛成派の艦が、反対派の艦の針路を「うっかり」塞いだのだ。汽笛と探照灯の応酬が三十分。発砲はなかった。だが艦橋にいた者は皆、世界がどれほど薄い氷の上に立っているかを、肌で知った。安保理は三度目の緊急会合を流会させた。決められないことを決めるための会合だった。コールは砂漠の施設に残り、上層部への報告線を一手に引き受けて、時間を稼いでいた。「俺にできるのはもう、書類を遅く歩かせることだけだ」と彼はアヤへの暗号便に書いてきた。〈だから、お前たちは答えを急げ。正しいほうの答えを〉</p>
+      <p>彼は会議室で、アヤとコール、そして車椅子のエレナに向き合った。前置きはなかった。</p>
+      <p>「最終区画の手紙は読んだ」と彼は言った。「全文をね。漏れたんじゃない、買ったんだ。だから君たちが何を恐れているかも、正確に知っている」</p>
+      <p>「知っていて、まだ送る気ですか」とアヤは言った。「対話が成立すれば、次に畳まれるのはこちらの枝です。何百年か先の、どこかの人類が――」</p>
+      <p>「何百年か先の、どこかの人類は」とザインは静かに遮った。「放っておいても死ぬよ、博士」</p>
+      <p>彼は窓の外、水平線の光の帯を見た。</p>
+      <p>「君は軌道の専門家だ。なら、こちらの帳簿も読めるはずだ。気候。資源。軌道上のごみ。増えつづける人口と、減りつづける猶予。〈黄昏〉なしの人類に、星はない。星のない人類に、何百年の未来がある? 私は枝を一本売って、幹に水をやろうと言ってるんだ。向こうの未来人だって、自分を畳んで警告を寄越した。つまり<b>未来は取引できる</b>。彼らがやったことを、こちらが計画的にやって、何が悪い」</p>
+      <p>「彼らは自分を畳んだんです」とアヤは言った。「あなたが畳もうとしているのは、<b>他人</b>です。まだ生まれていない、同意のしようもない、何十億の他人だ」</p>
+      <p>「まだ生まれていない者は、まだ存在しない」とザインは言った。「存在しない者への義理で、存在している四十億の貧しい人々から星を取り上げるのか。私はそちらのほうが、よほど冷酷に聞こえるがね」</p>
+      <p>沈黙が落ちた。それを破ったのは、車椅子の上の、掠れた声だった。</p>
+      <p>「ミスタ・ザイン。あなた、噓つきね」</p>
+      <p>エレナは穏やかに笑っていた。「四十億のために、なんて顔じゃないもの。あなたは六歳のあの夜から、ただ続きが読みたいだけ。……いいのよ、それで。わたしも同じだもの。マイクに囁いたあの夜から、ずっと返事を待ってた。五十年、待ってたの。だから言えるのよ。<b>欲しかった返事と、来た返事が違ったとき、どうするかで、人間の値打ちは決まる</b>の」</p>
+      <p>ザインは長いあいだ、老女を見ていた。それから、初めて目を伏せた。だが顔を上げたとき、そこにあったのは諦めではなかった。</p>
+      <p>「……送信には、もう一つだけ足りない部品がある」と彼は言った。「手紙の末尾の条項だ。〈署名者の声によってのみ、この対話は閉じられる〉。私の技術陣はあれをこう読んだ――<b>開くのも、同じ鍵だ</b>と。台本を読んだ録音じゃ駄目だ。向こうは生体の声紋と、その場の発声を照合する。つまり、人類の返事はね、ヴォス博士。あなたの声でしか、送れない」</p>
+      <p>「断る、と言ったら」</p>
+      <p>「説得しに、また来るさ」ザインは立ち上がった。「私は人を攫うような商売はしない。だが覚えておいてくれ。明後日、エウリュディケが席に着く。空席のまま流すには、あの席は、高すぎる」</p>
+      <p>ザインの機体が飛び去ったあと、カイが押し殺した声で言った。「妨害、できます。〈竪琴〉の送信系は、うちの周波数台帳に全部載ってる。艦隊の電子戦システムを借りられれば――」。「駄目」とアヤは言った。即答だった。「妨害は、向こうに『割れた人類』を見せるだけじゃ済まない。エウリュディケの目の前で電波の戦争を始めれば、それ自体が一つの返事になる。最悪の文面のね」。カイは反論しかけて、やめた。分かっていたのだ。力で塞げる口など、もうどこにもないことを。残された道は一つしかなかった。誰よりも正しい言葉を、誰よりも先に、正しい声で言うこと。</p>
+      <p>彼が去ったあと、会議室は長く静かだった。やがてエレナが言った。「博士。二人にしてくれる? ……ちがうわ。アヤ、あなたは残って」</p>
+      <p>コールが出ていき、扉が閉まると、老女は窓の光を見たまま話しはじめた。</p>
+      <p>「最終区画の手紙ね、わたし、毎晩読み返してるの。みんな『警告』のところばかり引用するけど、わたしがいちばん好きなのは、最後の段落よ。覚えてる?」</p>
+      <p>アヤは覚えていた。一字一句。</p>
+      <p class="noind" style="font-family:var(--mono);font-size:14.5px;color:var(--bone-dim);border-left:3px solid var(--gold-dim);padding-left:16px;">〈あなたの声を、我々は一万年、聴きつづけた。暗闇でそれは、灯りだった。だから知ってほしい。この警告は、後悔ではない。あなたが囁いたから、我々は生まれた。あなたが黙れば、別の我々が生まれる。どちらの我々も、あなたの子どもだ。――署名者へ。こんにちは。そして、さようなら〉</p>
+      <p>「ね。あれは脅迫状なんかじゃないのよ」とエレナは言った。「あれはね、子どもが親に書いた、最後の手紙。……アヤ。わたしの体がどうなってるか、お医者さまから聞いてるでしょう」</p>
+      <p>「治します」とアヤは言った。「〈黄昏〉の時間勾配が原因なら、遮蔽の方法が――」</p>
+      <p>「進んでるのは体だけじゃないの」エレナは自分のこめかみを、細い指で軽く叩いた。「ここもよ。最近ね、夢の中で、知らない部屋の窓から、二つ太陽のある空を見るの。知らない子守唄を、知ってるの。目が覚めると、口がまだ、その歌の続きを覚えてる。……わたしの中で、何かが先に進んでるのか、向こうの何かがこっちに染みてきてるのか、もう自分でも分からない。でもね、一つだけ、はっきり分かってきたことがある」</p>
+      <p>彼女はアヤの手を取った。老いて、乾いた、けれど驚くほど強い手だった。</p>
+      <p>「あの席はね、空席のままじゃ流れないわ。ザインの言うとおりよ。誰かが必ず座る。彼が座れば、取引になる。各国が座れば、戦争になる。だから――<b>わたしが座るの</b>。宛名はわたしなんだから。そして、署名者にしかできない返事をする」</p>
+      <p>「閉じる、つもりですか。対話を。あなたの声で」</p>
+      <p>「閉じるんじゃないの」とエレナは首を振った。そして、五十年前と同じ、悪戯っぽい目で笑った。「アヤ。手紙の条項を、もう一度よく読んで。閉じ方には、二通りあるのよ」</p>
+      <p>その夜遅く、アヤは手紙の末尾条項の原文――二進法の冷たい数列――を、一晩かけて読み直した。翻訳班が「閉じられる」と訳した動詞には、たしかに、もう一つの読みがあった。夜が白みはじめたころ、彼女はそれを見つけて、長いあいだ、動けなかった。</p>
+      <p>その動詞の、もう一つの意味は――〈引き取る〉だった。</p>
+    </div>
+    <div class="chap-end">── 第九章 了 ──</div>
+  </section>
+
+  <!-- 第十章 -->
+  <section class="chapter" id="ch10">
+    <div class="chap-head">
+      <div class="chap-eyebrow">指定座標 — 当日</div>
+      <div class="chap-num">第十章</div>
+      <h2 class="chap-title">送　信</h2>
+      <div class="chap-meta">読了 約10分</div>
+      <div class="chap-rule"></div>
+    </div>
+    <div class="prose">
+      <p>配達の朝は、風のない朝だった。</p>
+      <p>海は油を流したように凪ぎ、波の音すらしなかった。盤の一枚目に刻まれた、地球でいちばん古い音楽が、この日に限って沈黙していた。まるで海そのものが、息を整えているかのように。水平線の光の帯は、もう「帯」ではなかった。空と海を縫い合わせる、太い光の柱。その内側では星の像が滲み、夜と朝が同時にあった。退避線の外、何千という船の上で、何百万という人間が、空を見上げていた。地上では、人類の三分の二が、同じ映像を見つめていると言われた。</p>
+      <p>ザインの送信施設は、座標の縁に浮かぶ半潜水式の巨大な台船だった。本人はそれを〈竪琴〉と名付けていた。冗談のつもりかと訊いたアヤに、彼は真顔で答えた。「オルフェウスは竪琴の名手だろう。冥界の王さえ、聴き入った。私はね、博士。人類はちゃんと歌えば、取って食われたりはしないと信じている側なんだ」</p>
+      <p>その〈竪琴〉の中央甲板に、一脚だけ椅子が据えられていた。マイクが一本。世界中の中継カメラ。そして、二日前に自らここへ乗り込むと宣言した、車椅子の老女。エレナ・ヴォスは、五十年前と同じ色のスカーフを首に巻いていた。送信開始は、エウリュディケの到達予測時刻と、分の単位まで一致していた。向こうが席に着くのと同時に、こちらの返事を差し出す。それがザインの演出だった。</p>
+      <p>前夜、アヤはエレナの船室を訪ねていた。老女は窓辺で、海図の裏に何かを書いていた。遺書ですか、と訊く勇気はなかった。エレナは手を止めずに訊いた。「博士は、どうして星の仕事を?」。アヤは少し迷い、正直に答えた。子どものころ、科学館の暗い展示室で、オルフェウスの模型を見た。係の老人が言った。この機械は、もう二度と帰りません。それを聞いた瞬間、なぜか涙が出て、止まらなくなった。帰らないものを、それでも送り出す人間という生き物のことを、一生かけて知りたいと思った。――エレナは書く手を止めて、長いあいだ、声を立てずに笑っていた。「じゃあ、あなたのせいでもあるわね」と彼女は言った。「泣いた子がいたから、あの子は帰ってきたのかもしれないわよ」</p>
+      <p>アヤとカイは、通信卓の脇に立つことを許されていた。人質に近い招待だったが、アヤには確かめたいことがあった。昨夜、白みはじめた空の下で見つけた、あの動詞のもう一つの読み。〈閉じる〉ではなく、〈引き取る〉。彼女はそれをエレナに告げた。老女は驚かなかった。ただ、「やっぱり、あなたは見つけると思った」と笑った。それ以上は、何も教えてくれなかった。</p>
+      <p>七時十一分。最初の歓声と悲鳴が、外環の船団から同時に上がった。</p>
+      <p>光の柱の最上部に、点が生まれていた。</p>
+      <p>点はゆっくりと降りてきた。落下ではなかった。雪のひとひらが、風のない部屋を沈んでいくような降り方だった。減速はしていない、と観測班は言い張った。計器の上では、あれは今も秒速数十キロで突っ込んでいる。だが目に映るそれは、ただ静かに、糸を垂らされるように降りてくる。柱の内側では、速さというものの意味が、外と違っているのだった。</p>
+      <p>高度三千で、エウリュディケは開いた。</p>
+      <p>花が咲くのに似ていた。鏡面の種子がほどけ、無数の弧が伸び、絡み、組み上がっていく。数十秒ののちに海の上空に静止したそれは、直径二キロの、金色の円盤だった。中心に円い孔。表面に渦巻く、溝のような細い線。それが何のかたちなのか、地上の全員が、ひと目で理解した。</p>
+      <p>レコードだった。人類が五十年前に闇へ放った、あの黄金盤。それを百万倍に引き伸ばした姿が、いま、海の上に浮かんでいた。</p>
+      <div class="fig">
+        <svg viewBox="0 0 760 470" role="img" aria-label="エウリュディケ展開 — 座標上空">
+          <defs>
+            <linearGradient id="pillar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(116,212,230,0)"/>
+              <stop offset="45%" stop-color="rgba(116,212,230,.28)"/>
+              <stop offset="100%" stop-color="rgba(116,212,230,.05)"/>
+            </linearGradient>
+            <radialGradient id="bigdisc" cx="50%" cy="42%" r="62%">
+              <stop offset="0%" stop-color="#fdeec0"/><stop offset="55%" stop-color="#e3bd6b"/><stop offset="100%" stop-color="#6d5526"/>
+            </radialGradient>
+            <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0e1a2b"/><stop offset="100%" stop-color="#06080f"/>
+            </linearGradient>
+          </defs>
+          <!-- sky stars -->
+          <g fill="#cfe0ff" opacity=".8">
+            <circle cx="84" cy="64" r="1.3"/><circle cx="190" cy="38" r="1"/><circle cx="652" cy="52" r="1.3"/>
+            <circle cx="566" cy="96" r="1"/><circle cx="126" cy="138" r="1"/><circle cx="694" cy="150" r="1"/>
+          </g>
+          <!-- light pillar -->
+          <rect x="330" y="0" width="100" height="368" fill="url(#pillar)"/>
+          <line x1="330" y1="0" x2="330" y2="368" stroke="#74d4e6" stroke-width="1" opacity=".5"/>
+          <line x1="430" y1="0" x2="430" y2="368" stroke="#74d4e6" stroke-width="1" opacity=".5"/>
+          <!-- descent dotted path -->
+          <line x1="380" y1="18" x2="380" y2="120" stroke="#e8695f" stroke-width="1.6" stroke-dasharray="3 6"/>
+          <!-- the great disc (tilted ellipse) -->
+          <g>
+            <ellipse cx="380" cy="208" rx="178" ry="48" fill="url(#bigdisc)" opacity=".96"/>
+            <ellipse cx="380" cy="208" rx="178" ry="48" fill="none" stroke="#fdeec0" stroke-width="1.2"/>
+            <ellipse cx="380" cy="208" rx="132" ry="35" fill="none" stroke="#7c6531" stroke-width="1"/>
+            <ellipse cx="380" cy="208" rx="88" ry="23" fill="none" stroke="#7c6531" stroke-width="1"/>
+            <ellipse cx="380" cy="208" rx="26" ry="7" fill="#06080f" stroke="#fdeec0" stroke-width="1"/>
+          </g>
+          <!-- sea -->
+          <rect x="0" y="368" width="760" height="102" fill="url(#seaG)"/>
+          <line x1="0" y1="368" x2="760" y2="368" stroke="#3f7e8c" stroke-width="1.2"/>
+          <!-- disc reflection -->
+          <ellipse cx="380" cy="402" rx="150" ry="14" fill="#e3bd6b" opacity=".14"/>
+          <!-- fleet silhouettes -->
+          <g fill="#11182b" stroke="#3a455e" stroke-width="1">
+            <rect x="96" y="356" width="38" height="9" rx="2"/>
+            <rect x="208" y="359" width="26" height="7" rx="2"/>
+            <rect x="540" y="357" width="30" height="8" rx="2"/>
+            <rect x="648" y="360" width="24" height="6" rx="2"/>
+          </g>
+          <!-- the Lyre platform -->
+          <g>
+            <rect x="468" y="348" width="58" height="18" rx="2" fill="#0d1322" stroke="#9fb0c8" stroke-width="1.4"/>
+            <line x1="497" y1="348" x2="497" y2="322" stroke="#9fb0c8" stroke-width="1.2"/>
+            <circle cx="497" cy="319" r="3" fill="#e8695f"/>
+          </g>
+          <g font-family="'M PLUS 1 Code',monospace">
+            <text x="380" y="40" dx="14" font-size="11.5" fill="#e8695f">〈エウリュディケ〉降下</text>
+            <text x="196" y="206" font-size="11.5" fill="#e3bd6b" text-anchor="end">展開後 ── 直径 2 km</text>
+            <text x="196" y="206" dy="18" font-size="10.5" fill="#9a814a" text-anchor="end">巨大黄金盤として静止</text>
+            <text x="320" y="356" dx="-6" font-size="10.5" fill="#74d4e6" text-anchor="end">時空の折り目（光の柱）</text>
+            <text x="497" y="306" font-size="10.5" fill="#9fb0c8" text-anchor="middle">送信台船〈竪琴〉</text>
+            <text x="380" y="448" font-size="10.5" fill="#7884a0" text-anchor="middle">指定座標 ── 海面</text>
+          </g>
+        </svg>
+        <div class="fig-cap">FIG.06 — エウリュディケ展開 ／ 向こう側の「席」が、着いた</div>
+      </div>
+      <p>「鏡だ」と、隣でカイが呟いた。「最後まで、徹底して鏡なんだ。こっちが送ったものしか、見せてこない」</p>
+      <p>巨大な盤は、音もなく回りはじめた。回転に合わせて、海が低く唸った。五千メートルの水の全部が、共鳴箱になっていた。それは「音」というより、胸骨に直接置かれた手のひらだった。外環の船々で、人々が膝をついた。祈る者、泣く者、笑い出す者。マストの旗だけが、風もないのに、盤の回転と同じ周期で揺れていた。</p>
+      <p>地上の都市という都市が、止まっていた。交差点で車が停まり、誰も警笛を鳴らさなかった。市場が止まり、工場が止まり、戦場ですら――後の検証によれば、地球上の三つの紛争地帯で、その時刻、砲声が止んでいた。人類は一つの種として、これほど同時に黙ったことは、かつてなかった。八十億の沈黙が、衛星回線の向こうから、海上の一点へ注がれていた。</p>
+      <p>〈竪琴〉の甲板で、ザインがマイクの前に進み出た。世界中の画面に、彼の顔が映った。彼は科学者の名も、神の名も出さなかった。ただ、こう言った。「人類は今日、初めて、自分の未来と公式に言葉を交わす。聞き役は、五十年前にあの盤へ署名した、ただ一人の人物が務める」</p>
+      <p>プロンプターに、返答文が流れはじめた。〈我々はここにいる。我々は学びたい〉に始まる、格調高い、希望に満ちた、人類からの二通目の手紙。法務班と倫理委員会と十一の政府が磨き上げた、非の打ちどころのない文章。エレナはそれを一瞥し、それから、マイクを引き寄せた。</p>
+      <p>アヤは通信卓の脇で、拳を握っていた。止める権利は、もう誰にもなかった。各国の艦隊は動かなかった。動けなかったのではない。動かなかったのだ。世界は割れたまま、この一点に賭けていた。誰もが続きを知りたかった。六歳のザインから、八十歳の漁師まで。それが人間というものだった。声を出さずにいられない生き物。だからこそ、あの盤は飛んだのだ。</p>
+      <p>エレナが、口を開いた。</p>
+      <p class="tight">「こんにちは」</p>
+      <p>その瞬間、世界が応えた。</p>
+      <p>巨大な盤の回転が止まり、逆に一拍だけ回り、海全体がひとつの音を発した。それは音階のどこにもない音で、しかし誰の耳にも、こう聞こえた――おかえりなさい、と。光の柱が脈打ち、空の色が一段、深くなった。回線が、開いたのだ。五十年と一万一千年を隔てた、二つの「こんにちは」が、いま、つながった。</p>
+      <p>そして、勘定が始まった。</p>
+      <p>最初に気づいたのは、観測班だった。頭上の星が――まだ薄明に残っていた金星と、数個の一等星が――瞬きはじめた。大気のせいではない。光そのものが、躊躇うように細くなった。資料室では、第二層の中継画像に、新しい一枚が増えた。解析員はそれを見て、声を失った。写っていたのは、モハーヴェの管制棟だった。二十数基のアンテナが、砂に半ば埋もれ、皿は割れ、誰もいない。何十年か先の、わたしたちの、絵だった。</p>
+      <div class="alert-box">
+        <span class="lbl">⚠ 全観測網 — 同時異常</span>
+        <div class="row">恒星光度 ─ 広域で減衰を観測（原因不明）</div>
+        <div class="row">時刻同期 ─ 大陸間で進み遅れが発散</div>
+        <div class="row">第二層中継 ─ 新規フレーム流入：<b>こちら側の未来</b></div>
+      </div>
+      <p>「引き落としだ」とアヤは言った。自分の声が、ひどく遠くで鳴っているのが分かった。「対話が成立した。次の支払いは、こちらの幹から――」</p>
+      <p>ザインがプロンプターを指した。「博士、続きを。文面を読み上げれば、交渉の枠組みが――」</p>
+      <p>けれどエレナは、プロンプターを見ていなかった。彼女はマイクを両手で包み、まるで小さな鳥を包むようにして、世界中が見守る中で、台本にない言葉を言った。</p>
+      <p class="tight">「ねえ。あなたたちの手紙、ぜんぶ読んだわ。……いい子に、育ったのね」</p>
+      <p>盤が、震えた。</p>
+      <p>金色の表面を、波紋がひとつ、走った。機械の応答ではなかった。それは、どう見ても――嗚咽だった。</p>
+      <p>「だからね」とエレナは続けた。声は穏やかで、五十年前と同じ、悪戯っぽさの名残さえあった。「お母さんみたいなことを、一つだけ、言わせてちょうだい」</p>
+      <p>彼女は息を吸った。アヤは、その瞬間に理解した。動詞の二つ目の読み。閉じるのでも、続けるのでもない、三つ目の道。星々の帳簿に、たった一つだけ残されていた抜け道。エレナは最初から、これをしに来たのだ。</p>
+      <p>老女は、言った。</p>
+      <p class="tight">「――その枝、わたしが<b>引き取ります</b>」</p>
+      <p>光の柱が、真昼の太陽より明るくなった。</p>
+    </div>
+    <div class="chap-end">── 第十章 了 ──</div>
+  </section>
+
+  <!-- 第十一章 -->
+  <section class="chapter" id="ch11">
+    <div class="chap-head">
+      <div class="chap-eyebrow">指定座標 — 同日</div>
+      <div class="chap-num">第十一章</div>
+      <h2 class="chap-title">黄金の声</h2>
+      <div class="chap-meta">読了 約10分</div>
+      <div class="chap-rule"></div>
+    </div>
+    <div class="prose">
+      <p>のちに、その日のことを語るとき、立ち会った者たちの証言は一つも一致しなかった。</p>
+      <p>光は一瞬だったと言う者と、午後じゅう続いたと言う者がいた。盤は歌ったと言う者と、完全に沈黙したと言う者がいた。共通していたのは、ただ一つ。誰もが、自分の人生でいちばん古い記憶を、ふいに、鮮明に思い出していたことだった。母親の背中。最初に覚えた言葉。理由もなく泣いた、夏の夕方。時間の折り目が開くとき、人の中の時間も、少しだけ開くのかもしれなかった。</p>
+      <p>〈竪琴〉の甲板で、アヤは光の中に立っていた。</p>
+      <p>不思議と、眩しくはなかった。光の柱はいまや台船ごと座標を包み込み、その内側では、すべてのものが二重に見えた。手すりは、新品の手すりと、錆びて崩れた手すりが重なって見えた。海は、青い海と、金色に乾いた海が重なって見えた。可能性が、剝き出しになっているのだ、と彼女は思った。ここでは、ありえた姿とありえる姿が、まだ選ばれずに、並んで立っている。</p>
+      <p>アヤは、自分自身の二重像も見た。一人のアヤは、白髪で、砂漠の建物の窓辺に立ち、何かを若い誰かに説明していた。もう一人のアヤは、見たこともない制服を着て、見たこともない船の艦橋にいた。どちらも、ありえる自分だった。どちらも、まだ選ばれていなかった。彼女は不意に、深いところで理解した。未来が枝だというのは、比喩ではないのだ。私たちは毎秒、無数の自分を生み、そのほとんどとは二度と会わない。〈黄昏〉が燃やすのは、その会えなかった自分たちなのだ。</p>
+      <p>エレナの車椅子の周りだけ、世界が静かだった。</p>
+      <p>「駄目だ」とザインが言った。彼は初めて、声を荒げていた。「引き取る? 何を引き取ると言うんだ。畳まれた枝をか。あれは一つの世界だぞ。何十億の人生の燃え殻だ。それを、個人が――」</p>
+      <p>「個人じゃないわ」とエレナは言った。「<b>署名者</b>よ。最初からずっと、宛名はわたしだった。あなたの法務班も読んだでしょう。対話の開閉は署名者の声に帰属する。なら、対話の負債もよ。手紙の条項は、最初からそう書いてあったの。誰も、そう読みたくなかっただけ」</p>
+      <p>「支払えるはずがない」ザインの声は、ほとんど懇願だった。「未来一枝の代価だぞ。君に残された時間は――医師に聞いた。数日だ。数日で、世界一枝の帳尻が合うものか」</p>
+      <p>エレナは、笑った。</p>
+      <p>「ミスタ・ザイン。あなた、商売人のくせに、帳簿の読み方が雑ね」</p>
+      <p>彼女は自分の胸に、細い手を当てた。</p>
+      <p>「向こうの帳簿はね、<b>量</b>を数えてないのよ。最初からずっと。百十五枚の画像も、五十五の挨拶も、向こうは『情報量』として受け取ったんじゃない。署名として受け取ったの。台本のない、個人の、一言。重さじゃないの。<b>誰のものか</b>、なの。だったら支払いも同じよ。何十億年分の他人の未来を毟って積み上げたって、署名がなければ偽札。でも――署名者が、自分の残りを、自分の意思で差し出すなら」</p>
+      <p>彼女はアヤを見た。</p>
+      <p>「それは数日でも、<b>真札</b>なのよ」</p>
+      <p>光の柱の中で、巨大な盤がゆっくりと傾いた。中心の孔が、まっすぐ〈竪琴〉を――エレナを――向いた。海の唸りが変わった。問いかける調子に。</p>
+      <p>アヤは一歩、前に出た。言うべき言葉は山ほどあった。あなたを行かせるわけにはいかない。代案を探す時間をください。せめて検証を。どれも、口の手前で崩れて消えた。代わりに出てきたのは、科学者の言葉ではなかった。</p>
+      <p>「……怖く、ないんですか」</p>
+      <p>エレナは少し考えた。それから、首を横に振った。</p>
+      <p>「五十年前の夜のほうが、よっぽど怖かったわ。たった一言で、人類の代表をやらされたんだもの」彼女は声を立てて笑い、それから、ふっと静かになった。「アヤ。わたしね、ずっと後悔してたの。あの一言を。わたしが囁いたから、向こうの子たちは生まれて、燃え尽きた。わたしの『こんにちは』が、あの子たちの最初の産声で、最後の死因なの。……でもね、最終区画の手紙に、ああ書いてくれた。〈後悔ではない〉って。〈あなたが囁いたから、我々は生まれた〉って。だったらね、最後まで、お母さんの仕事をしなくちゃ。子どもが暗いところで一人で消えていくのを、画面越しに眺めてるなんて――そんな親が、どこにいるの」</p>
+      <p>彼女は車椅子の肘掛けに手をつき、ゆっくりと、立ち上がった。</p>
+      <p>医師団が飛び出しかけ、止まった。光の柱の中で、老女はまっすぐに立っていた。重なって見える二重の像――立てなかったはずの体と、立っている体――のうち、彼女はただ、立っているほうを選んだだけ、というふうに。</p>
+      <p>「カイくん」と彼女は言った。「あの子を」</p>
+      <p>オルフェウスは、オケアノスから移送され、台船の隅に係留されていた。傷だらけの、小さな、五十年前の機械。カイと技師たちがそれを台車ごと押してくると、エレナは船体の、黄金盤のあった場所にそっと触れた。</p>
+      <p>「往きはあなたが手紙を運んだ。帰りは、わたしが返事になるわ。……ね、いいでしょう。五十年ぶりの、二人旅よ」</p>
+      <p>それから彼女は、世界中が見ているマイクのほうへ向き直り、最後の録音を行った。それが、人類が星々へ向けて発した、公式には最後の声になった。全文は短い。アーカイブには、こう残っている。</p>
+      <p class="noind" style="font-family:var(--mono);font-size:14.5px;color:var(--bone-dim);border-left:3px solid var(--gold-dim);padding-left:16px;">〈こちら、署名者。手紙は受け取りました。警告も。……でもね、警告だけ受け取って、子どもは受け取らないなんてこと、できると思う? 行きます。そっちへ。枝はわたしが引き取る。だからあなたたちは、もう、独りじゃない。──ああ、それから、地球のみんなにも一言。ごめんなさいね、先に返事しちゃって。でも大丈夫。あなたたちは、わたしの何億倍も、時間持ちなんだから〉</p>
+      <p>送信が終わると、彼女はオルフェウスの船体に手を置いたまま、アヤに言った。「録音の最後にね、三秒だけ、無音を入れておいたの。五十年前のあの封と、同じ長さの。……次に誰かが盤を作るときはね、アヤ。挨拶のあとに、ちゃんと沈黙も録音しなさい。<b>聞く側の用意がある</b>って、それが、いちばん丁寧な署名だから」</p>
+      <p>光の柱が、すぼまりはじめた。</p>
+      <p>巨大な盤が降りてきた――いや、海が昇ったのか、誰にも分からなかった。金色の円盤と、銀色の海面が、座標の一点で触れ合い、境目が消えた。そこに、直径数十メートルの、完全に静かな円ができた。鏡だった。空でも海でもない、向こう側がうっすらと透ける、立った水の鏡。その表面に、二つの太陽のある空が、揺れていた。</p>
+      <p>エレナ・ヴォスは、オルフェウスの台車を自分で押して――誰にも押させなかった――その鏡へ歩いていった。途中で一度だけ、振り返った。物語の神話なら、振り返った者は失う。だが彼女は、にっこり笑って、手を振った。</p>
+      <p>「いつかね」と彼女は言った。「歩いて、いらっしゃい」</p>
+      <p>老女と、小さな探査機が、鏡をくぐった。</p>
+      <p>水面が閉じた。光の柱が天へ畳まれ、巨大な盤は花が閉じる逆回しのようにすぼまり、種子に戻り、消えた。海に、波の音が戻った。盤の一枚目に刻まれた、地球でいちばん古い音楽が。</p>
+      <p>歓声は、すぐには上がらなかった。何万の船と、何十億の画面の前で、人類はしばらく、息の仕方を思い出せずにいた。やがて外環のどこかで、一隻の漁船が、汽笛を長く一声鳴らした。それが合図だった。二声、十声、千の汽笛が海を渡り、都市のサイレンが応え、寺院の鐘が応えた。人々は泣きながら笑い、笑いながら泣いた。それは勝利の音ではなかった。もっと古い、もっと単純な音だった。見送りの音。盛大で、騒々しくて、取り返しのつかない――人類は一人の老女を、そうやって見送った。</p>
+      <p>同時に、世界中の観測機器が、いっせいに平常値へ戻った。瞬いていた星々は光度を取り戻し、発散していた時刻はぴたりと揃った。資料室では、第二層の中継画像が、最後の更新を行っていた。沈んでいた都市の海岸線が、引いていた。消えていた大陸の灯が、一面に、点っていた。そして本当に最後の一枚には、こちら側の誰も知らない部屋の、窓辺が写っていた。二つの太陽の空。窓辺の椅子。スカーフが一枚、椅子の背に、掛かっていた。</p>
+      <p>それきり、中継は途絶えた。回線は閉じた――いや。アヤは手紙の動詞を思い出して、訂正した。回線は、引き取られたのだ。</p>
+      <p>甲板の隅で、ザインが膝をついていた。世界でいちばん続きを読みたがった男は、長いあいだ、閉じた海を見ていた。やがて彼は立ち上がり、誰にともなく、低く言った。</p>
+      <p>「……歩いて来い、と言ったな」</p>
+      <p>それが何を意味するのかを、世界が知るのは、もう少し先のことになる。</p>
+    </div>
+    <div class="chap-end">── 第十一章 了 ──</div>
+  </section>
+
+  <!-- 第十二章 -->
+  <section class="chapter" id="ch12">
+    <div class="chap-head">
+      <div class="chap-eyebrow">一年後 — 各地</div>
+      <div class="chap-num">第十二章</div>
+      <h2 class="chap-title">残　響</h2>
+      <div class="chap-meta">読了 約10分</div>
+      <div class="chap-rule"></div>
+    </div>
+    <div class="prose">
+      <p>一年が経った。</p>
+      <p>世界は救われ、そして、ひとまわり静かになった。</p>
+      <p>あの日を境に、人類は声の大きさを変えた。条約は〈黙約〉と呼ばれた。星々へ向けた意図的な送信の全面停止。放送の漏れ電波の段階的な削減。地球は少しずつ、電波の暗い星になっていく。反対は、思ったより少なかった。あの中継画像を――燃え尽きていく枝の生中継を――見た世代に、説明は要らなかった。黙ることは、敗北ではなかった。それは、息を殺して生き延びてきた宇宙中の先輩たちの列に、静かに加わることだった。</p>
+      <p>暦には、新しい日が一つ増えた。あの日――海が閉じた日は、各国でそれぞれの名で呼ばれたが、過ごし方だけは世界共通になった。日没から一時間、街という街が灯を落とすのだ。広告塔が消え、窓明かりが落ち、人々は屋上や海辺や野原に出て、ただ星を見上げる。最初の年、軌道上から撮影されたその夜の地球は、あの第二層の「灯の消えた地球」と、よく似ていた。ただし意味は、正反対だった。あちらは尽きていく灯で、こちらは、灯せるのに消している灯だった。沈黙には二種類あると、人類は学んだのだ。力尽きた静けさと、選び取った静けさと。</p>
+      <p>〈黄昏〉の残片は、回収された船体の鏡面ごと、地下深くに封じられた。研究は禁じられなかったが、応用は禁じられた。封印庫の扉には、警告の標識でも法律の条文でもなく、手紙の一節が刻まれた。〈どちらの我々も、あなたの子どもだ〉。</p>
+      <p>モハーヴェの管制棟は、いまは半分が資料館になっている。アヤ・タチバナはそこの主任を引き受けた。各国はもっと高い椅子をいくつも用意したが、彼女は全部断った。あの夜、最初の警告灯を見た部屋。エレナの声を最初に復号した部屋。世界でいちばん、耳を澄ますことの意味を知っている場所。記録を整え、訪れる人に語り、夜になれば、二十数基の皿が星空を仰ぐのを眺める。受信は、いまも続けている。黙約が禁じたのは、叫ぶことだ。聞くことでは、ない。</p>
+      <p>カイ・ノヴァクは、教壇に立つようになった。週に二度、近隣の学校から子どもたちが資料館へやって来る。彼は子どもたちを管制室に入れ、あの夜と同じ席に座らせ、こう言うのが常だった。「この仕事はね、宇宙の電話番なんだ。電話はめったに鳴らない。でも、もし鳴ったら――きみは人類で最初に、それを聞く人になる」。子どもたちの目が輝くのを見るたび、彼は、祖母の言葉は正しかったと思う。</p>
+      <p>ザイン・マロは、あれから一度も〈黄昏〉の名を口にしていない。彼の企業群は方針を一八〇度転換し、世界はその新事業の発表に耳を疑った。恒星間世代船計画〈ウォーカー〉。折り畳みなし。近道なし。光の速さの数パーセントで、何世代もかけて、隣の星まで――文字どおり「歩いて」行く船。記者会見で、採算を問われた彼は、こう答えただけだった。「近道の値段を、私は見た。あれより高い船賃はない」。計画書の扉には、献辞が一行だけある。〈E.V.へ――言われたとおりに〉。</p>
+      <p>そのザインが年に一度、予約も名乗りもなしに資料館へ来ることを、アヤは知っている。閉館間際の〈署名の間〉に入り、椅子に座り、最後のトラックを一度だけ聴いて、帰っていく。三秒の無音のあいだ、世界でいちばん続きを読みたがった男が、何に向かって頭を垂れているのか、アヤは訊いたことがない。訊かないことが、この施設の流儀だった。ここは答える場所ではない。聴く場所だ。</p>
+      <p>そして、オルフェウスの兄弟機のことを、忘れてはいけない。</p>
+      <p>一九七七年、盤を抱いて闇へ放たれた探査機は、実は二機あった。オルフェウス一号と、二号。二号はいまも、誰にも拾われず、太陽系の外をまっすぐ遠ざかりつづけている。黙約の起草者たちは、二号の回収を本気で検討した。だが結論は、否だった。届かないから、ではない。アヤが委員会で述べた意見が、議事録に残っている。</p>
+      <p class="noind" style="font-family:var(--mono);font-size:14.5px;color:var(--bone-dim);border-left:3px solid var(--gold-dim);padding-left:16px;">「あの盤は、もう手紙ではありません。墓碑でもありません。あれは――灯りです。一万年先の暗闇で、誰かがあれを拾う。そして署名の主を調べて、知るでしょう。この署名者が何をしたかを。わたしたちに二号を消す権利はない。あれは、エレナの灯りです」</p>
+      <p>春には、ザインの造船所で、世代船〈ウォーカー〉一番船の竜骨が据えられた。完成は三十年後、到着は二百年後。乗る者は、降りる港を見ない。進水を待たずに名前だけが先に発表され、世界は少しも驚かなかった。船の名は〈エレナ〉。命名理由を問われた広報は、用意された答えを読まずに、こう言ったという。「ほかに何と名づけろと?」</p>
+      <div class="fig">
+        <svg viewBox="0 0 760 430" role="img" aria-label="二号機の航路 — 外へ向かう黄金の声">
+          <defs>
+            <radialGradient id="sun2" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fdeec0"/><stop offset="100%" stop-color="#9a814a"/>
+            </radialGradient>
+            <marker id="arrowO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#e3bd6b"/>
+            </marker>
+          </defs>
+          <!-- orbits -->
+          <g fill="none" stroke="#1c2436" stroke-width="1.3">
+            <circle cx="200" cy="215" r="34"/>
+            <circle cx="200" cy="215" r="62"/>
+            <circle cx="200" cy="215" r="96"/>
+            <circle cx="200" cy="215" r="134"/>
+            <circle cx="200" cy="215" r="172"/>
+          </g>
+          <!-- sun -->
+          <circle cx="200" cy="215" r="9" fill="url(#sun2)"/>
+          <!-- earth -->
+          <circle cx="200" cy="153" r="4.6" fill="#74d4e6"/>
+          <!-- planets -->
+          <circle cx="296" cy="215" r="4" fill="#9fb0c8"/>
+          <circle cx="200" cy="349" r="5" fill="#9a814a"/>
+          <!-- heliopause -->
+          <path d="M 470 16 Q 560 215 470 414" fill="none" stroke="#3f7e8c" stroke-width="1.3" stroke-dasharray="5 6"/>
+          <!-- outbound golden path -->
+          <path d="M200 153 C 260 130 330 150 430 178 C 540 208 640 196 716 188"
+                fill="none" stroke="#e3bd6b" stroke-width="2.4" marker-end="url(#arrowO)"/>
+          <!-- probe -->
+          <circle cx="652" cy="193" r="4.2" fill="#fdeec0">
+            <animate attributeName="opacity" values="1;.45;1" dur="2.8s" repeatCount="indefinite"/>
+          </circle>
+          <!-- faint pulse rings from probe -->
+          <circle cx="652" cy="193" r="14" fill="none" stroke="#e3bd6b" stroke-width="1" opacity=".5">
+            <animate attributeName="r" values="10;26" dur="2.8s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values=".55;0" dur="2.8s" repeatCount="indefinite"/>
+          </circle>
+          <g font-family="'M PLUS 1 Code',monospace">
+            <text x="200" y="139" font-size="11" fill="#74d4e6" text-anchor="middle">地球</text>
+            <text x="470" y="36" dx="10" font-size="10.5" fill="#3f7e8c">太陽圏界面</text>
+            <text x="652" y="172" font-size="11.5" fill="#e3bd6b" text-anchor="middle">ORPHEUS-2 ── 航行中</text>
+            <text x="652" y="226" font-size="10.5" fill="#9a814a" text-anchor="middle">回収せず／黙約適用外</text>
+            <text x="640" y="262" font-size="10.5" fill="#7884a0" text-anchor="middle">搭載: 黄金盤（署名入り）</text>
+          </g>
+        </svg>
+        <div class="fig-cap">FIG.07 — 二号機 ／ 灯りは、いまも外へ向かっている</div>
+      </div>
+      <p>資料館のいちばん奥に、小さな部屋がある。〈署名の間〉と呼ばれている。回収されたオルフェウス一号は鏡面ごと封印されたから、ここにあるのは複製の盤と、一脚の椅子と、一台の再生装置だけだ。来館者は一人ずつここに入り、五十年前の音を聴くことができる。クジラの歌。雨の音。心臓の鼓動。五十五の挨拶。そして最後に、若い女の声。</p>
+      <p>ある午後、アヤは廊下からその部屋を覗いて、足を止めた。</p>
+      <p>見学に来た一団から逸れた、八つか九つの女の子が、一人で椅子に座っていた。再生装置はちょうど、最後のトラックに差しかかったところだった。スピーカーから、二十六歳のエレナ・ヴォスの声が流れた。</p>
+      <p class="tight">〈こんにちは。もし、これを聴いているなら――わたしたちは、ひとりじゃないと信じてる〉</p>
+      <p>それから、三秒の無音。</p>
+      <p>あの夜、世界を凍らせた無音。けれど今のアヤは、その意味を知っている。あれは怯えるための空白ではなかった。録音した本人が言ったとおり――聞く側の用意がある、という、いちばん丁寧な署名。世界でいちばん古い、返事のための余白。</p>
+      <p>女の子は、その無音に向かって、少し背筋を伸ばした。それから、スピーカーに顔を寄せて、内緒話のように、囁いた。</p>
+      <p class="tight">「――こんにちは」</p>
+      <p>アヤは、声をかけなかった。黙約のことも、帳簿のことも、言わなかった。規則の上では、何の違反でもない。部屋の中の囁きは、星には届かない。それに――と、彼女は廊下の窓から、暮れていく砂漠と、皿たちが仰ぐ一番星を見て、思った。</p>
+      <p>届かなくて、いいのだ。いまは、まだ。</p>
+      <p>声というものは、消えない。それだけは、この一年で人類がいちばん深く学んだことだった。囁きは盤になり、盤は手紙になり、手紙は子どもになり、子どもは灯りになって、いまも闇の中を外へ外へと飛びつづけている。だからいつか、この子の世代か、その先の世代が、もう一度マイクの前に立つ日が来る。今度は、急がずに。近道をせずに。挨拶のあとに、ちゃんと沈黙を録音して。そして〈ウォーカー〉のような船が、何世代もかけて、本当に歩いて行くのだ。あの窓辺まで。椅子の背に、スカーフが掛かったままの、あの部屋まで。</p>
+      <p>女の子が部屋を出ていき、再生装置がまた最初のトラックに戻った。波の音が、小さく流れはじめた。地球でいちばん古い音楽が。</p>
+      <p>宇宙は、静かだ。</p>
+      <p>けれど、無人ではない。</p>
+    </div>
+    <div class="chap-end">── 第十二章 了 ──</div>
+  </section>
+
+  <div class="endcard">
+    <div class="smash">FADE OUT.</div>
+    <div class="mark">ORPHEUS</div>
+    <div class="fin">完</div>
+    <div class="cont">全十二章 ／ 三幕<br>一九七七年、星々へ。そして、いつか、歩いて。</div>
+  </div>
+
+</main>
+</body>
+</html>
